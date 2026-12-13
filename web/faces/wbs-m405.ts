@@ -1,12 +1,14 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * Ward-Beck Systems M405 Extended Range VU Movement:
- * - Rotated upper VU labels (-26 deg left, +26 deg right).
- * - ANSI -20 to 0 VU black arc with major/minor ticks.
- * - +1 to +3 VU red overload bar.
- * - Lower modulation scale (20 to 100%).
- * - Small WBS Cartouche logo.
- * - Orange R244 G144 B44 pointer needle.
+ * The Ward-Beck Systems M405 Extended Range VU movement:
+ * - VU labels at the top, turned −26° (left) and +26° (right).
+ * - The ANSI −20 … 0 VU black arc with major and minor ticks.
+ * - The red overload bar, 0 … +3 VU.
+ * - The lower modulation scale (20 … 100 %).
+ * - A small WBS cartouche logo.
+ * - An orange pointer (R244 G144 B44).
+ *
+ * Why: the face of Ward-Beck.ca (meter-style.ts). Used by: faces/index.ts.
  */
 import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
@@ -16,10 +18,14 @@ import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 import { VU_RED } from './vu-scale';
 
-const ORANGE_NEEDLE = 'rgb(244, 144, 44)'; // R244 G144 B44
+/** The orange of the M405 needles (R244 G144 B44). */
+const ORANGE_NEEDLE = 'rgb(244, 144, 44)';
 
+/** The VU values of the short ticks. */
 const INTERMEDIATE_TICKS = [-15, -8.5, -6, -4, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5];
+/** The VU values of the long ticks with numerals. */
 const MAJOR_TICKS = [-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3];
+/** The points of the modulation scale: the percent and its VU value (no 0 %). */
 const PERCENT_POINTS = [
   { pc: 20, d: -14 },
   { pc: 40, d: -8 },
@@ -28,28 +34,30 @@ const PERCENT_POINTS = [
   { pc: 100, d: 0 }
 ];
 
+/** Gives the SVG of the two turned VU labels. */
 function legend(ctx: FaceCtx): string {
   const { ink, x0, y0 } = ctx;
-  // 10 further out than the old 60 (user, 2026-12-05: "move the VU meter away from center 10 pixel"): clear of −10 and +1
+  // 10 px further out than the old 60 (user, 2026-12-05: "move the VU meter away from center 10 pixel"): clear of −10 and +1.
   const lx = x0 + 50, rx = x0 + MW - 50, ty = y0 + 52;
   return `
     <text x="${lx.toFixed(0)}" y="${ty.toFixed(0)}" font-size="24" font-weight="700" fill="${ink}" transform="rotate(-26, ${lx.toFixed(0)}, ${ty.toFixed(0)})" letter-spacing="0.5">VU</text>
     <text x="${rx.toFixed(0)}" y="${ty.toFixed(0)}" font-size="24" font-weight="700" fill="${VU_RED}" transform="rotate(26, ${rx.toFixed(0)}, ${ty.toFixed(0)})" letter-spacing="0.5" text-anchor="end">VU</text>`;
 }
 
+/** Gives the SVG of the M405 scale. Why: its modulation scale starts at 20 % and its dots are lower than the shared VU scale. */
 export function renderWbsM405Scale(ctx: FaceCtx): string {
   const { P, arc, ink } = ctx;
   const isFisam = ctx.isFisam ?? ctx.isSifam ?? false;
   const redBandCol = VU_RED;
   let s = '';
 
-  // 1. Black Scale Arc (-20 to 0 VU)
+  // 1. The black scale arc (−20 … 0 VU).
   s += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R, 3.8, ink);
 
-  // 2. Red Overload Bar (0 to +3 VU)
+  // 2. The red overload bar (0 … +3 VU).
   s += arc(vuAngle(vuFrac(0), isFisam), vuAngle(vuFrac(3), isFisam), R + 3, 10, redBandCol);
 
-  // 3. Intermediate Ticks
+  // 3. The intermediate ticks.
   INTERMEDIATE_TICKS.forEach(d => {
     const a = vuAngle(vuFrac(d), isFisam);
     const tickLen = Math.abs(d) <= 3 ? 12 : 14;
@@ -57,7 +65,7 @@ export function renderWbsM405Scale(ctx: FaceCtx): string {
     s += tickLine(P, a, R, R + tickLen, col, Math.abs(d) <= 3 ? '2.5' : '3');
   });
 
-  // 4. Major Ticks + Numerals
+  // 4. The major ticks and the numerals.
   MAJOR_TICKS.forEach(d => {
     const a = vuAngle(vuFrac(d), isFisam);
     const [tx, ty] = P(a, R + 46);
@@ -66,7 +74,7 @@ export function renderWbsM405Scale(ctx: FaceCtx): string {
       <text x="${tx.toFixed(1)}" y="${(ty + 8).toFixed(1)}" font-size="26" font-weight="700" text-anchor="middle" fill="${col}">${d > 0 ? '+' + d : d}</text>`;
   });
 
-  // 5. Lower Modulation Percentage Scale (20 - 100%)
+  // 5. The lower modulation scale in percent (20 … 100 %).
   PERCENT_POINTS.forEach(({ pc, d }) => {
     const a = vuAngle(vuFrac(d), isFisam);
     const [x1, y1] = P(a, R - 10), [tx, ty] = P(a, R - 34);
@@ -77,7 +85,7 @@ export function renderWbsM405Scale(ctx: FaceCtx): string {
   return s;
 }
 
-/** Small WBS Cartouche logo on the meter face */
+/** Gives the SVG of the small WBS cartouche logo on the meter face. Why: no code calls it now (the meter shell draws no logo from here). */
 export function renderWbsM405FaceLogo(cx: number, cy: number, ink: string): string {
   return `<g transform="translate(${(cx - 30).toFixed(1)}, ${(cy + 36).toFixed(1)})">
       <!-- Small WBS Cartouche -->
@@ -87,7 +95,7 @@ export function renderWbsM405FaceLogo(cx: number, cy: number, ink: string): stri
     </g>`;
 }
 
-/** Orange R244 G144 B44 VU needle */
+/** Gives the orange VU needle (R244 G144 B44). */
 export function wbsOrangeVuNeedle(px: number, py: number, R: number): NeedleParts {
   const tipY = py - (R + 24);
   return {
@@ -123,7 +131,7 @@ export function wbsOrangeVuNeedle(px: number, py: number, R: number): NeedlePart
   };
 }
 
-/** Orange R244 G144 B44 PPM needle */
+/** Gives the orange PPM needle (R244 G144 B44). */
 export function wbsOrangePpmNeedle(px: number, py: number, R: number): NeedleParts {
   const topY = py - (R + 34);
   return {
@@ -137,6 +145,7 @@ export function wbsOrangePpmNeedle(px: number, py: number, R: number): NeedlePar
   };
 }
 
+/** The M405 face style, with its own scale. */
 export const WBS_M405_STYLE: VuFaceStyle = {
   isFisam: false,
   isSifam: false,

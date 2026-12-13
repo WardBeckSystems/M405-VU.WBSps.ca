@@ -1,10 +1,13 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * WBS XTM-4 — Analog VU & Needle Ballistics Library
- * Sourced from LikeDotAudio / APK.softapp.TEST.AUDIO.VuAnalog
- * Standards: ANSI C16.5-1942, DIN 45406, BBC BS 4297, ITU-R BS.1770-4
+ * The library of analog VU needle movements (ballistic presets) of the WBS XTM-4.
+ *
+ * Sourced from LikeDotAudio / APK.softapp.TEST.AUDIO.VuAnalog. Standards: ANSI C16.5-1942, DIN 45406, BBC BS 4297,
+ * ITU-R BS.1770-4.
+ * Why: the user selects a movement in the settings. Used by: web/ballistics/vu.ts (setVuBallisticPreset).
  */
 
+/** One movement: its id, name, standard, attack and release (ms), natural frequency f0 (Hz), damping zeta and notes. */
 export interface VuBallisticPreset {
   id: string;
   name: string;
@@ -16,6 +19,7 @@ export interface VuBallisticPreset {
   notes: string;
 }
 
+/** The movements by key. Why: the VU BALLISTICS selector shows them, and f0 and zeta set the needle. */
 export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
   standard_vu: {
     id: 'standard_vu',

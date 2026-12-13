@@ -1,7 +1,9 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * Vintage PIMSON 29T movement (meterStyle 'pimson'): +-45 deg span,
- * corner VU / VU legends, teardrop pointer; straight yellow PPM wand.
+ * The vintage PIMSON 29T movement (meterStyle 'pimson'): ±45° span, VU legends in the corners, a teardrop pointer, and a
+ * straight yellow PPM wand.
+ *
+ * Why: the default face for a style without its own face. Used by: faces/index.ts, standard-vu.ts, mccurdy-vu.ts.
  */
 import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
@@ -9,6 +11,7 @@ import { ppmNeedleShadow } from '../../../src/views/xtm/lib/needle';
 import { MW } from '../../../src/views/xtm/layout/wbs-layout';
 import { VU_RED } from './vu-scale';
 
+/** Gives the SVG of the two VU legends in the upper corners: black at the left, red at the right. */
 function legend(ctx: FaceCtx): string {
   const { ink, x0, y0 } = ctx;
   const cx = x0 + MW / 2;
@@ -16,7 +19,7 @@ function legend(ctx: FaceCtx): string {
               <text x="${(cx + 165).toFixed(0)}" y="${y0 + 58}" font-size="26" font-weight="800" fill="${VU_RED}" text-anchor="end">VU</text>`;
 }
 
-/** Slender shaft swelling into a teardrop bulb, tapering to a knife-edge tip */
+/** Gives the VU needle: a slender shaft, a teardrop bulb and a knife-edge tip. */
 function vuNeedle(px: number, py: number, R: number): NeedleParts {
   const tipY = py - (R + 24);
   return {
@@ -52,7 +55,7 @@ function vuNeedle(px: number, py: number, R: number): NeedleParts {
   };
 }
 
-/** Straight luminous yellow PPM wand with glow and round hub */
+/** Gives the PPM needle: a straight luminous yellow wand with a glow and a round hub. */
 function ppmNeedle(px: number, py: number, R: number): NeedleParts {
   const topY = py - (R + 34);
   return {
@@ -67,6 +70,9 @@ function ppmNeedle(px: number, py: number, R: number): NeedleParts {
   };
 }
 
+/** The Pimson face style. */
 export const PIMSON_STYLE: VuFaceStyle = { isFisam: false, isSifam: false, legend, vuNeedle, ppmNeedle };
+/** An old name of the Pimson face style. Why: stored settings can use it. */
 export const SIMPSON_STYLE = PIMSON_STYLE;
+/** An old name of the Pimson face style. */
 export const PIMSOM_STYLE = PIMSON_STYLE;

@@ -1,15 +1,16 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * McCurdy Radio Industries Limited authentic vintage dial branding:
- * - McCurdyRadio.com (ATS-100 Cream Mode): Authentic Rectangle Cartouche Box & Wordmark (Monochrome outline)
- * - McCurdyRadio.ca (Studio Broadcast Mode): Authentic Faceted Hexagonal Shield Badge (Crest)
- * At small meter dial size (<160px), the crest micro-text 'RADIO INDUSTRIES LIMITED'
- * is omitted for crisp rendering without sub-pixel distortion.
+ * The vintage dial badge of McCurdy Radio Industries Limited:
+ * - McCurdyRadio.com (ATS-100 cream mode): a rectangle cartouche and the wordmark (outline in one colour).
+ * - McCurdyRadio.ca (studio broadcast mode): a faceted hexagonal shield badge (the crest).
+ * At a small dial size (less than 160 px), the crest has no micro-text 'RADIO INDUSTRIES LIMITED'. Why: it stays sharp.
+ * Used by: faces/mccurdy-vu.ts and the XTM's meter shell and src/modules/insert-panel.ts.
  */
 
+/** Gives the SVG of the two badges; the theme CSS (mc-com-only, mc-ca-only) shows one. isPpm: the light colours of a PPM dial. Why: one function for each McCurdy dial. */
 export function renderMcCurdyVuBadge(cx: number, cy: number, ink: string, isPpm = false): string {
   const bw = 88;
-  const bh = 32.3; // 600:220 aspect ratio = 2.727
+  const bh = 32.3; // The 600:220 aspect ratio (2.727).
   const x = cx - (bw / 2);
   const y = cy + 18;
   const badgeFill = 'none';

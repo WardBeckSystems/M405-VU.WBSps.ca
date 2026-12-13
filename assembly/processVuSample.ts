@@ -1,4 +1,9 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/**
+ * One sample of the VU needle ballistics for the two channels.
+ *
+ * Why: one function per file in the meter DSP. Used by: the XTM's assembly/core/processBlock.ts, for each sample.
+ */
 import { VU_K_AVG, VU_NEEDLE_MIN, VU_NEEDLE_MAX } from "./constants";
 import {
   vuB0, vuB1, vuB2, vuA1, vuA2,
@@ -6,7 +11,7 @@ import {
   vu_x1_R, vu_x2_R, vu_y1_R, vu_y2_R, vu_p_R,
 } from "./state";
 
-// One sample of VU needle ballistics for both channels (rectified, calibrated input).
+/** Moves the two needles by one sample of rectified input (L = rA, R = rB), and keeps them between the pin stops. Why: the VU reading of the meter. */
 // @ts-ignore: decorator
 @inline
 export function processVuSample(rA: f64, rB: f64): void {

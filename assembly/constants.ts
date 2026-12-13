@@ -1,14 +1,20 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-// Standard VU (ANSI C16.5-1942) definition.
+/**
+ * The constants of the standard VU (ANSI C16.5-1942) in the meter DSP.
+ *
+ * Why: one place for the calibration and the default movement. Used by: processVuSample.ts and the XTM's
+ * assembly/core/initDsp.ts.
+ */
 
-// 0 VU = +4 dBu (-18 dBFS). Scale factor to map full-wave rectified sine
-// to exactly 0.707946 (-3 dB / 0 VU):
+/** The scale factor that makes a full-wave rectified sine exactly 0.707946 (−3 dB, 0 VU). 0 VU = +4 dBu (−18 dBFS). */
 export const VU_K_AVG: f64 = 8.8458296;
 
-// 300ms attack / 300ms release, 1.0-1.5% overshoot
+/** The default natural frequency of the needle, Hz. Why: 300 ms attack and release with 1.0 … 1.5 % overshoot. */
 export const VU_DEFAULT_F0: f64 = 2.16;
+/** The default damping of the needle. Why: see VU_DEFAULT_F0. */
 export const VU_DEFAULT_ZETA: f64 = 0.815;
 
-// Needle travel clamp (pin stops)
+/** The lower pin stop of the needle (a fraction of full scale). Why: a real needle cannot go past its stops. */
 export const VU_NEEDLE_MIN: f64 = -0.03;
+/** The upper pin stop of the needle. */
 export const VU_NEEDLE_MAX: f64 = 1.15;

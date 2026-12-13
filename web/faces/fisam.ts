@@ -1,7 +1,9 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * FISAM AL29 movement (meterStyle 'fisam', model default): +-50 deg span,
- * mirrored VU / VU legends above the scale, slender tapered wand pointers.
+ * The FISAM AL29 movement (meterStyle 'fisam', the model default): ±50° span, two VU legends above the scale, and
+ * slender tapered wand pointers.
+ *
+ * Why: the face of Ward-Beck.com and McCurdy.com (meter-style.ts). Used by: faces/index.ts.
  */
 import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
@@ -10,19 +12,20 @@ import { R } from '../../../src/views/xtm/layout/wbs-layout';
 import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
 import { VU_RED } from './vu-scale';
 
+/** Gives the SVG of the two VU legends: black above −7, red above +1. */
 function legend(ctx: FaceCtx): string {
   const { P, ink } = ctx;
-  // Black VU above -7 tick, red VU above +1 tick (clears -10)
+  // The black VU is above the −7 tick and the red VU above the +1 tick (clear of −10).
   const aL = vuAngle(vuFrac(-7), true);
   const aR = vuAngle(vuFrac(1), true);
   const [vuxL, vuyL] = P(aL, R + 72);
   const [vuxR, vuyR] = P(aR, R + 72);
-  // (No writing on the lower half of the VU face.)
+  // No text on the lower half of the VU face.
   return `<text x="${vuxL.toFixed(1)}" y="${vuyL.toFixed(1)}" font-size="28" font-weight="800" text-anchor="middle" fill="${ink}" font-family="'Arial Narrow', Arial, sans-serif">VU</text>
               <text x="${vuxR.toFixed(1)}" y="${vuyR.toFixed(1)}" font-size="28" font-weight="800" text-anchor="middle" fill="${VU_RED}" font-family="'Arial Narrow', Arial, sans-serif">VU</text>`;
 }
 
-/** Slender tapered black wand with circular hub skirt cap */
+/** Gives the VU needle: a slender tapered black wand with a round hub cap. */
 function vuNeedle(px: number, py: number, R: number): NeedleParts {
   const topY = py - (R + 34);
   return {
@@ -38,7 +41,7 @@ function vuNeedle(px: number, py: number, R: number): NeedleParts {
   };
 }
 
-/** Tapered luminous yellow PPM wand with round hub */
+/** Gives the PPM needle: a tapered luminous yellow wand with a round hub. */
 function ppmNeedle(px: number, py: number, R: number): NeedleParts {
   const topY = py - (R + 34);
   return {
@@ -52,5 +55,7 @@ function ppmNeedle(px: number, py: number, R: number): NeedleParts {
   };
 }
 
+/** The Fisam face style. */
 export const FISAM_STYLE: VuFaceStyle = { isFisam: true, isSifam: true, legend, vuNeedle, ppmNeedle };
+/** The old name of the Fisam face style. Why: stored settings can use it. */
 export const SIFAM_STYLE = FISAM_STYLE;
