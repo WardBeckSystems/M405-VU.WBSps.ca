@@ -19,6 +19,7 @@ export function getMeterKey(): string {
   if (document.body.classList.contains('theme-mccurdy-dark')) return 'xtm.meter.v2.mccurdyDark';
   if (document.body.classList.contains('theme-mccurdy')) return 'xtm.meter.v2.mccurdyLight';
   if (document.body.classList.contains('theme-wbs-ca')) return 'xtm.meter.v2.wbsca';
+  if (document.body.classList.contains('theme-wbs-uk')) return 'xtm.meter.v2.wbsuk';
   if (document.body.classList.contains('theme-mxl')) return 'xtm.meter.v2.mxl';
   if (document.body.classList.contains('theme-apk')) return 'xtm.meter.v2.apk';
   return 'xtm.meter.v2.wbsdark';
@@ -28,7 +29,7 @@ export function getMeterKey(): string {
 export function getDefaultMeterForMode(): string {
   if (document.body.classList.contains('theme-mccurdy-dark')) return 'mccurdy_vu'; // McCurdy.ca: the McCurdy broadcast console VU meter.
   if (document.body.classList.contains('theme-mccurdy')) return 'fisam';       // McCurdy.com: the Sifam with minimal lighting.
-  if (document.body.classList.contains('theme-wbs-ca')) return 'wbs_m405';     // Ward-Beck.ca: the Ward-Beck M405 extended range VU.
+  if (document.body.classList.contains('theme-wbs-ca') || document.body.classList.contains('theme-wbs-uk')) return 'wbs_m405';     // Ward-Beck.ca: the Ward-Beck M405 extended range VU.
   if (document.body.classList.contains('theme-mxl')) return 'mxl_square';      // MediaExchangeLayer.com: the square MXL blue panel meters, pivot in the corner.
   return 'fisam';                                                              // Ward-Beck.com: the Sifam.
 }
