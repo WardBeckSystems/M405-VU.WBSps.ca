@@ -1,0 +1,21 @@
+{
+  "modules": [
+    {
+      "model": "M405",
+      "name": "Extended Range VU Meter",
+      "does": "AVERAGE LEVEL OF LEFT AND RIGHT",
+      "view": "loudness",
+      "archive": "M405",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/VU.WBSps.ca", "path": "assembly", "crate": null },
+      "engine": null,
+      "meter": "page",
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "PICK an input on the console.",
+        "SET a 1 kHz tone to −18 dBFS.",
+        "WATCH both VU needles stop at 0."
+      ]
+    }
+  ]
+}
