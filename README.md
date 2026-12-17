@@ -20,6 +20,14 @@ The **VU** meter of the Ward-Beck XTM (after the Ward-Beck **M405** Extended Ran
 <img src="docs/bucket.png" alt="The meters of the XTM, above its buckets" width="100%">
 <!-- /made:bucket -->
 
+## Its board
+
+<!-- made:board -->
+Hold the case under the needle for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
 
 <!-- made:use -->
