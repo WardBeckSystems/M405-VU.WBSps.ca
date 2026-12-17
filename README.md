@@ -25,7 +25,7 @@ The **VU** meter of the Ward-Beck XTM (after the Ward-Beck **M405** Extended Ran
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. PICK an input on the console.
+1. PUSH input key 1 to 4.
 2. SET a 1 kHz tone to −18 dBFS.
 3. WATCH both VU needles stop at 0.
 <!-- /made:use -->

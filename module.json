@@ -12,7 +12,7 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PICK an input on the console.",
+        "PUSH input key 1 to 4.",
         "SET a 1 kHz tone to −18 dBFS.",
         "WATCH both VU needles stop at 0."
       ]
