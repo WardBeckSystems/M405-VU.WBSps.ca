@@ -1,0 +1,9 @@
+// The needle after 0.3 s of a steady signal, 99 % of its end value
+import { computeVuCoefficients, vuStep } from '../web/ballistics/vu';
+
+const fs = 48000;
+const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { f0: 2.16, zeta: 0.815 } } };
+computeVuCoefficients(engine, fs);
+const st: any = { x1: 0, x2: 0, y1: 0, y2: 0, p: 0 };
+for (let i = 0; i < 0.3 * fs; i++) vuStep(engine, st, 1);
+console.log(st.p.toFixed(2)); // 0.99
