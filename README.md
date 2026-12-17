@@ -1,9 +1,9 @@
-# VU.WBSps.ca
+# M405-VU.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M405 Extended Range VU Meter** | AVERAGE LEVEL OF LEFT AND RIGHT | [#loudness](https://xtm.wbsps.ca/#loudness) | [M405](https://github.com/WardBeckSystems/MODULES.METER.M405-Extended-Range-VU-Meter) | [assembly](https://github.com/WardBeckSystems/VU.WBSps.ca/tree/main/assembly) |
+| **M405 Extended Range VU Meter** | AVERAGE LEVEL OF LEFT AND RIGHT | [#loudness](https://xtm.wbsps.ca/#loudness) | [M405](https://github.com/WardBeckSystems/MODULES.METER.M405-Extended-Range-VU-Meter) | [assembly](https://github.com/WardBeckSystems/M405-VU.WBSps.ca/tree/main/assembly) |
 <!-- /made:top -->
 
 The **VU** meter of the Ward-Beck XTM (after the Ward-Beck **M405** Extended Range VU Meter) shows the average level. It holds the ANSI C16.5 needle ballistics (300 ms to 99 %, a little overshoot) as a biquad model of the movement, both channels, from the rectified, calibrated input.
