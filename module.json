@@ -12,8 +12,9 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PUSH input key 1 to 4.",
-        "SET a 1 kHz tone to −18 dBFS.",
+        "HOLD input key 4 to open the list.",
+        "PICK the first POD-33 in the list.",
+        "TURN LEVEL on that POD-33 to −18.",
         "WATCH both VU needles stop at 0."
       ]
     }

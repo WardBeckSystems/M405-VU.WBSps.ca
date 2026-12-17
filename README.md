@@ -33,9 +33,10 @@ Hold the case under the needle for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. PUSH input key 1 to 4.
-2. SET a 1 kHz tone to −18 dBFS.
-3. WATCH both VU needles stop at 0.
+1. HOLD input key 4 to open the list.
+2. PICK the first POD-33 in the list.
+3. TURN LEVEL on that POD-33 to −18.
+4. WATCH both VU needles stop at 0.
 <!-- /made:use -->
 
 The steps are in [module.json](module.json). The VU has no module of its own: it is the lit
