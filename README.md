@@ -161,7 +161,7 @@ node tools/module-test.mjs VU.WBSps.ca
 
 | File | Job |
 |---|---|
-| `assembly/constants.ts` | The VU calibration (`VU_K_AVG`), the default movement and the pin stops |
+| `assembly/constants.ts` | The VU calibration (`VU_AVERAGE_SCALE`), the default movement and the pin stops |
 | `assembly/state.ts` | The biquad coefficients and the state of each channel |
 | `assembly/setVuBallistics.ts` | Calculates the biquad coefficients from f0 and zeta |
 | `assembly/processVuSample.ts` | One sample of the needle for the two channels |

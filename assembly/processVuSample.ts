@@ -1,33 +1,34 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * One sample of the VU needle ballistics for the two channels.
+ * One sample of the VU (Volume Unit) needle ballistics for the two channels.
  *
- * Why: one function per file in the meter DSP. Used by: the XTM's assembly/core/processBlock.ts, for each sample.
+ * Why: one function per file in the meter DSP (Digital Signal Processing). Used by: the XTM's (Ward-Beck XTM console)
+ * assembly/core/processBlock.ts, for each sample.
  */
-import { VU_K_AVG, VU_NEEDLE_MIN, VU_NEEDLE_MAX } from "./constants";
+import { VU_AVERAGE_SCALE, VU_NEEDLE_LOWEST, VU_NEEDLE_HIGHEST } from "./constants";
 import {
-  vuB0, vuB1, vuB2, vuA1, vuA2,
-  vu_x1_L, vu_x2_L, vu_y1_L, vu_y2_L, vu_p_L,
-  vu_x1_R, vu_x2_R, vu_y1_R, vu_y2_R, vu_p_R,
+  vuNumerator0, vuNumerator1, vuNumerator2, vuDenominator1, vuDenominator2,
+  vuInput1Left, vuInput2Left, vuOutput1Left, vuOutput2Left, vu_p_L,
+  vuInput1Right, vuInput2Right, vuOutput1Right, vuOutput2Right, vu_p_R,
 } from "./state";
 
-/** Moves the two needles by one sample of rectified input (L = rA, R = rB), and keeps them between the pin stops. Why: the VU reading of the meter. */
+/** Moves the two needles by one sample of rectified input (left, right), and keeps them between the pin stops. Why: the VU reading of the meter. */
 // @ts-ignore: decorator
 @inline
-export function processVuSample(rA: f64, rB: f64): void {
-  const vuInA: f64 = rA * VU_K_AVG;
-  const ynA: f64 = vuB0 * vuInA + vuB1 * vu_x1_L + vuB2 * vu_x2_L - vuA1 * vu_y1_L - vuA2 * vu_y2_L;
-  vu_x2_L = vu_x1_L;
-  vu_x1_L = vuInA;
-  vu_y2_L = vu_y1_L;
-  vu_y1_L = ynA;
-  vu_p_L = Math.max(VU_NEEDLE_MIN, Math.min(VU_NEEDLE_MAX, ynA));
+export function processVuSample(rectifiedLeft: f64, rectifiedRight: f64): void {
+  const inputLeft: f64 = rectifiedLeft * VU_AVERAGE_SCALE;
+  const outputLeft: f64 = vuNumerator0 * inputLeft + vuNumerator1 * vuInput1Left + vuNumerator2 * vuInput2Left - vuDenominator1 * vuOutput1Left - vuDenominator2 * vuOutput2Left;
+  vuInput2Left = vuInput1Left;
+  vuInput1Left = inputLeft;
+  vuOutput2Left = vuOutput1Left;
+  vuOutput1Left = outputLeft;
+  vu_p_L = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputLeft));
 
-  const vuInB: f64 = rB * VU_K_AVG;
-  const ynB: f64 = vuB0 * vuInB + vuB1 * vu_x1_R + vuB2 * vu_x2_R - vuA1 * vu_y1_R - vuA2 * vu_y2_R;
-  vu_x2_R = vu_x1_R;
-  vu_x1_R = vuInB;
-  vu_y2_R = vu_y1_R;
-  vu_y1_R = ynB;
-  vu_p_R = Math.max(VU_NEEDLE_MIN, Math.min(VU_NEEDLE_MAX, ynB));
+  const inputRight: f64 = rectifiedRight * VU_AVERAGE_SCALE;
+  const outputRight: f64 = vuNumerator0 * inputRight + vuNumerator1 * vuInput1Right + vuNumerator2 * vuInput2Right - vuDenominator1 * vuOutput1Right - vuDenominator2 * vuOutput2Right;
+  vuInput2Right = vuInput1Right;
+  vuInput1Right = inputRight;
+  vuOutput2Right = vuOutput1Right;
+  vuOutput1Right = outputRight;
+  vu_p_R = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputRight));
 }
