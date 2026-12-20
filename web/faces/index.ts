@@ -1,8 +1,8 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The list of the VU faces: meterStyle → face style.
+ * The list of the VU (Volume Unit) faces: meterStyle → face style.
  *
- * Why: the meter shell finds the face of each meterStyle here. Used by: the XTM's src/views/xtm/meter/meter-shell.ts.
+ * Why: the meter shell finds the face of each meterStyle here. Used by: the XTM's (Ward-Beck XTM console) src/views/xtm/meter/meter-shell.ts.
  */
 import type { VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import { FISAM_STYLE, SIFAM_STYLE } from './fisam';

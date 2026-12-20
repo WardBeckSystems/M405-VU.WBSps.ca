@@ -3,23 +3,23 @@
  * The vintage dial badge of McCurdy Radio Industries Limited:
  * - McCurdyRadio.com (ATS-100 cream mode): a rectangle cartouche and the wordmark (outline in one colour).
  * - McCurdyRadio.ca (studio broadcast mode): a faceted hexagonal shield badge (the crest).
- * At a small dial size (less than 160 px), the crest has no micro-text 'RADIO INDUSTRIES LIMITED'. Why: it stays sharp.
- * Used by: faces/mccurdy-vu.ts and the XTM's meter shell and src/modules/insert-panel.ts.
+ * At a small dial size (less than 160 pixels), the crest has no micro-text 'RADIO INDUSTRIES LIMITED'. Why: it stays sharp.
+ * Used by: faces/mccurdy-vu.ts and the XTM's (Ward-Beck XTM console) meter shell and src/modules/insert-panel.ts.
  */
 
-/** Gives the SVG of the two badges; the theme CSS (mc-com-only, mc-ca-only) shows one. isPpm: the light colours of a PPM dial. Why: one function for each McCurdy dial. */
-export function renderMcCurdyVuBadge(cx: number, cy: number, ink: string, isPpm = false): string {
-  const bw = 88;
-  const bh = 32.3; // The 600:220 aspect ratio (2.727).
-  const x = cx - (bw / 2);
-  const y = cy + 18;
+/** Gives the SVG (Scalable Vector Graphics) of the two badges; the theme CSS (Cascading Style Sheets) (mc-com-only, mc-ca-only) shows one. `isPpm`: the light colours of a PPM (Peak Programme Meter) dial. Why: one function for each McCurdy dial. */
+export function renderMcCurdyVuBadge(centreHorizontal: number, centreVertical: number, ink: string, isPpm = false): string {
+  const badgeWidth = 88;
+  const badgeHeight = 32.3; // The 600:220 aspect ratio (2.727).
+  const badgeLeft = centreHorizontal - (badgeWidth / 2);
+  const badgeTop = centreVertical + 18;
   const badgeFill = 'none';
   const badgeStroke = isPpm ? '#cbd5e1' : (ink || '#1a1715');
   const badgeInk = isPpm ? '#f8fafc' : (ink || '#1a1715');
 
   return `
     <!-- McCurdyRadio.com ATS-100 Cream Console: Authentic Rectangle Cartouche Box & Wordmark (Monochrome) -->
-    <g class="mc-only mc-com-only" transform="translate(${(cx - 84).toFixed(1)}, ${(cy + 8).toFixed(1)})">
+    <g class="mc-only mc-com-only" transform="translate(${(centreHorizontal - 84).toFixed(1)}, ${(centreVertical + 8).toFixed(1)})">
       <rect x="0" y="0" width="168" height="56" rx="5"
             fill="none" stroke="${badgeStroke}" stroke-width="2" stroke-opacity="0.85" />
       <text x="84" y="38"
@@ -29,10 +29,10 @@ export function renderMcCurdyVuBadge(cx: number, cy: number, ink: string, isPpm 
     </g>
 
     <!-- McCurdyRadio.ca Studio Broadcast Mode: Authentic Vintage Crest Dial Badge (gemini-svg (13).svg) -->
-    <g class="mc-only mc-ca-only mc-vu-brand-badge" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-      <svg width="${bw}" height="${bh}" viewBox="0 0 600 220" aria-label="McCurdy Radio Industries">
+    <g class="mc-only mc-ca-only mc-vu-brand-badge" transform="translate(${badgeLeft.toFixed(1)}, ${badgeTop.toFixed(1)})">
+      <svg width="${badgeWidth}" height="${badgeHeight}" viewBox="0 0 600 220" aria-label="McCurdy Radio Industries">
         <defs>
-          <path id="mc_badge_shape_${cx}" d="
+          <path id="mc_badge_shape_${centreHorizontal}" d="
             M 294,14
             Q 300,12.5 306,14
             L 556,48
@@ -49,7 +49,7 @@ export function renderMcCurdyVuBadge(cx: number, cy: number, ink: string, isPpm 
         </defs>
 
         <!-- Elongated Faceted Hexagon Shield Body (Transparent inside; crisp outline on dial) -->
-        <use href="#mc_badge_shape_${cx}" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="4.0" />
+        <use href="#mc_badge_shape_${centreHorizontal}" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="4.0" />
 
         <!-- Authentic Lowercase Serif 'm' with Tall Stem -->
         <path fill="${badgeInk}" d="

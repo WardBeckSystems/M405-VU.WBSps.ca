@@ -1,11 +1,11 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The Ward-Beck Systems M405 Extended Range VU movement:
+ * The Ward-Beck Systems M405 Extended Range VU (Volume Unit) movement:
  * - VU labels at the top, turned −26° (left) and +26° (right).
- * - The ANSI −20 … 0 VU black arc with major and minor ticks.
+ * - The ANSI (American National Standards Institute) −20 … 0 VU black arc with major and minor ticks.
  * - The red overload bar, 0 … +3 VU.
  * - The lower modulation scale (20 … 100 %).
- * - A small WBS cartouche logo.
+ * - A small WBS (Ward-Beck Systems) cartouche logo.
  * - An orange pointer (R244 G144 B44).
  *
  * Why: the face of Ward-Beck.ca (meter-style.ts). Used by: faces/index.ts.
@@ -34,60 +34,60 @@ const PERCENT_POINTS = [
   { pc: 100, d: 0 }
 ];
 
-/** Gives the SVG of the two turned VU labels. */
-function legend(ctx: FaceCtx): string {
-  const { ink, x0, y0 } = ctx;
-  // 10 px further out than the old 60 (user, 2026-12-05: "move the VU meter away from center 10 pixel"): clear of −10 and +1.
-  const lx = x0 + 50, rx = x0 + MW - 50, ty = y0 + 52;
+/** Gives the SVG (Scalable Vector Graphics) of the two turned VU labels. */
+function legend(faceContext: FaceCtx): string {
+  const { ink, x0: faceLeft, y0: faceTop } = faceContext;
+  // 10 pixels further out than the old 60 (user, 2026-12-05: "move the VU meter away from center 10 pixel"): clear of −10 and +1.
+  const leftHorizontal = faceLeft + 50, rightHorizontal = faceLeft + MW - 50, textVertical = faceTop + 52;
   return `
-    <text x="${lx.toFixed(0)}" y="${ty.toFixed(0)}" font-size="24" font-weight="700" fill="${ink}" transform="rotate(-26, ${lx.toFixed(0)}, ${ty.toFixed(0)})" letter-spacing="0.5">VU</text>
-    <text x="${rx.toFixed(0)}" y="${ty.toFixed(0)}" font-size="24" font-weight="700" fill="${VU_RED}" transform="rotate(26, ${rx.toFixed(0)}, ${ty.toFixed(0)})" letter-spacing="0.5" text-anchor="end">VU</text>`;
+    <text x="${leftHorizontal.toFixed(0)}" y="${textVertical.toFixed(0)}" font-size="24" font-weight="700" fill="${ink}" transform="rotate(-26, ${leftHorizontal.toFixed(0)}, ${textVertical.toFixed(0)})" letter-spacing="0.5">VU</text>
+    <text x="${rightHorizontal.toFixed(0)}" y="${textVertical.toFixed(0)}" font-size="24" font-weight="700" fill="${VU_RED}" transform="rotate(26, ${rightHorizontal.toFixed(0)}, ${textVertical.toFixed(0)})" letter-spacing="0.5" text-anchor="end">VU</text>`;
 }
 
 /** Gives the SVG of the M405 scale. Why: its modulation scale starts at 20 % and its dots are lower than the shared VU scale. */
-export function renderWbsM405Scale(ctx: FaceCtx): string {
-  const { P, arc, ink } = ctx;
-  const isFisam = ctx.isFisam ?? ctx.isSifam ?? false;
-  const redBandCol = VU_RED;
-  let s = '';
+export function renderWbsM405Scale(faceContext: FaceCtx): string {
+  const { P: project, arc, ink } = faceContext;
+  const isFisam = faceContext.isFisam ?? faceContext.isSifam ?? false;
+  const redBandColour = VU_RED;
+  let svg = '';
 
   // 1. The black scale arc (−20 … 0 VU).
-  s += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R, 3.8, ink);
+  svg += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R, 3.8, ink);
 
   // 2. The red overload bar (0 … +3 VU).
-  s += arc(vuAngle(vuFrac(0), isFisam), vuAngle(vuFrac(3), isFisam), R + 3, 10, redBandCol);
+  svg += arc(vuAngle(vuFrac(0), isFisam), vuAngle(vuFrac(3), isFisam), R + 3, 10, redBandColour);
 
   // 3. The intermediate ticks.
-  INTERMEDIATE_TICKS.forEach(d => {
-    const a = vuAngle(vuFrac(d), isFisam);
-    const tickLen = Math.abs(d) <= 3 ? 12 : 14;
-    const col = d > 0 ? redBandCol : ink;
-    s += tickLine(P, a, R, R + tickLen, col, Math.abs(d) <= 3 ? '2.5' : '3');
+  INTERMEDIATE_TICKS.forEach(vuValue => {
+    const angle = vuAngle(vuFrac(vuValue), isFisam);
+    const tickLength = Math.abs(vuValue) <= 3 ? 12 : 14;
+    const colour = vuValue > 0 ? redBandColour : ink;
+    svg += tickLine(project, angle, R, R + tickLength, colour, Math.abs(vuValue) <= 3 ? '2.5' : '3');
   });
 
   // 4. The major ticks and the numerals.
-  MAJOR_TICKS.forEach(d => {
-    const a = vuAngle(vuFrac(d), isFisam);
-    const [tx, ty] = P(a, R + 46);
-    const col = d > 0 ? redBandCol : ink;
-    s += tickLine(P, a, R, R + 24, col, '4.2') + `
-      <text x="${tx.toFixed(1)}" y="${(ty + 8).toFixed(1)}" font-size="26" font-weight="700" text-anchor="middle" fill="${col}">${d > 0 ? '+' + d : d}</text>`;
+  MAJOR_TICKS.forEach(vuValue => {
+    const angle = vuAngle(vuFrac(vuValue), isFisam);
+    const [textHorizontal, textVertical] = project(angle, R + 46);
+    const colour = vuValue > 0 ? redBandColour : ink;
+    svg += tickLine(project, angle, R, R + 24, colour, '4.2') + `
+      <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 8).toFixed(1)}" font-size="26" font-weight="700" text-anchor="middle" fill="${colour}">${vuValue > 0 ? '+' + vuValue : vuValue}</text>`;
   });
 
   // 5. The lower modulation scale in percent (20 … 100 %).
-  PERCENT_POINTS.forEach(({ pc, d }) => {
-    const a = vuAngle(vuFrac(d), isFisam);
-    const [x1, y1] = P(a, R - 10), [tx, ty] = P(a, R - 34);
-    s += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.8" fill="${ink}"/>
-      <text x="${tx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="${ink}">${pc}</text>`;
+  PERCENT_POINTS.forEach(({ pc: percent, d: vuValue }) => {
+    const angle = vuAngle(vuFrac(vuValue), isFisam);
+    const [dotHorizontal, dotVertical] = project(angle, R - 10), [textHorizontal, textVertical] = project(angle, R - 34);
+    svg += `<circle cx="${dotHorizontal.toFixed(1)}" cy="${dotVertical.toFixed(1)}" r="3.8" fill="${ink}"/>
+      <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 6).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="${ink}">${percent}</text>`;
   });
 
-  return s;
+  return svg;
 }
 
 /** Gives the SVG of the small WBS cartouche logo on the meter face. Why: no code calls it now (the meter shell draws no logo from here). */
-export function renderWbsM405FaceLogo(cx: number, cy: number, ink: string): string {
-  return `<g transform="translate(${(cx - 30).toFixed(1)}, ${(cy + 36).toFixed(1)})">
+export function renderWbsM405FaceLogo(centreHorizontal: number, centreVertical: number, ink: string): string {
+  return `<g transform="translate(${(centreHorizontal - 30).toFixed(1)}, ${(centreVertical + 36).toFixed(1)})">
       <!-- Small WBS Cartouche -->
       <rect x="0" y="0" width="60" height="20" rx="4" fill="none" stroke="${ink}" stroke-width="1.5" opacity="0.85" />
       <text x="30" y="14" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
@@ -96,51 +96,51 @@ export function renderWbsM405FaceLogo(cx: number, cy: number, ink: string): stri
 }
 
 /** Gives the orange VU needle (R244 G144 B44). */
-export function wbsOrangeVuNeedle(px: number, py: number, R: number): NeedleParts {
-  const tipY = py - (R + 24);
+export function wbsOrangeVuNeedle(pivotHorizontal: number, pivotVertical: number, radius: number): NeedleParts {
+  const tipVertical = pivotVertical - (radius + 24);
   return {
     shadow: `
       <path d="
-        M ${px + 2} ${tipY + 2}
-        L ${px + 2.6} ${tipY + 8}
-        C ${px + 3.2} ${tipY + 12}, ${px + 6.4} ${tipY + 16}, ${px + 6.4} ${tipY + 20}
-        C ${px + 6.4} ${tipY + 24}, ${px + 4.4} ${tipY + 28}, ${px + 3.2} ${tipY + 30}
-        L ${px + 3.1} ${py + 2}
-        L ${px + 0.9} ${py + 2}
-        L ${px + 0.8} ${tipY + 30}
-        C ${px - 0.4} ${tipY + 28}, ${px - 2.4} ${tipY + 24}, ${px - 2.4} ${tipY + 20}
-        C ${px - 2.4} ${tipY + 16}, ${px + 0.8} ${tipY + 12}, ${px + 1.4} ${tipY + 8}
+        M ${pivotHorizontal + 2} ${tipVertical + 2}
+        L ${pivotHorizontal + 2.6} ${tipVertical + 8}
+        C ${pivotHorizontal + 3.2} ${tipVertical + 12}, ${pivotHorizontal + 6.4} ${tipVertical + 16}, ${pivotHorizontal + 6.4} ${tipVertical + 20}
+        C ${pivotHorizontal + 6.4} ${tipVertical + 24}, ${pivotHorizontal + 4.4} ${tipVertical + 28}, ${pivotHorizontal + 3.2} ${tipVertical + 30}
+        L ${pivotHorizontal + 3.1} ${pivotVertical + 2}
+        L ${pivotHorizontal + 0.9} ${pivotVertical + 2}
+        L ${pivotHorizontal + 0.8} ${tipVertical + 30}
+        C ${pivotHorizontal - 0.4} ${tipVertical + 28}, ${pivotHorizontal - 2.4} ${tipVertical + 24}, ${pivotHorizontal - 2.4} ${tipVertical + 20}
+        C ${pivotHorizontal - 2.4} ${tipVertical + 16}, ${pivotHorizontal + 0.8} ${tipVertical + 12}, ${pivotHorizontal + 1.4} ${tipVertical + 8}
         Z" fill="rgba(0,0,0,0.30)"/>
     `,
     body: `
       <path d="
-        M ${px} ${tipY}
-        L ${px + 0.6} ${tipY + 6}
-        C ${px + 1.2} ${tipY + 10}, ${px + 4.4} ${tipY + 14}, ${px + 4.4} ${tipY + 18}
-        C ${px + 4.4} ${tipY + 22}, ${px + 2.4} ${tipY + 26}, ${px + 1.2} ${tipY + 28}
-        L ${px + 1.1} ${py}
-        L ${px - 1.1} ${py}
-        L ${px - 1.2} ${tipY + 28}
-        C ${px - 2.4} ${tipY + 26}, ${px - 4.4} ${tipY + 22}, ${px - 4.4} ${tipY + 18}
-        C ${px - 4.4} ${tipY + 14}, ${px - 1.2} ${tipY + 10}, ${px - 0.6} ${tipY + 6}
+        M ${pivotHorizontal} ${tipVertical}
+        L ${pivotHorizontal + 0.6} ${tipVertical + 6}
+        C ${pivotHorizontal + 1.2} ${tipVertical + 10}, ${pivotHorizontal + 4.4} ${tipVertical + 14}, ${pivotHorizontal + 4.4} ${tipVertical + 18}
+        C ${pivotHorizontal + 4.4} ${tipVertical + 22}, ${pivotHorizontal + 2.4} ${tipVertical + 26}, ${pivotHorizontal + 1.2} ${tipVertical + 28}
+        L ${pivotHorizontal + 1.1} ${pivotVertical}
+        L ${pivotHorizontal - 1.1} ${pivotVertical}
+        L ${pivotHorizontal - 1.2} ${tipVertical + 28}
+        C ${pivotHorizontal - 2.4} ${tipVertical + 26}, ${pivotHorizontal - 4.4} ${tipVertical + 22}, ${pivotHorizontal - 4.4} ${tipVertical + 18}
+        C ${pivotHorizontal - 4.4} ${tipVertical + 14}, ${pivotHorizontal - 1.2} ${tipVertical + 10}, ${pivotHorizontal - 0.6} ${tipVertical + 6}
         Z" fill="${ORANGE_NEEDLE}"/>
-      <line x1="${px}" y1="${py - 5}" x2="${px}" y2="${tipY + 4}" stroke="rgba(255,255,255,0.40)" stroke-width="0.8"/>
-      <circle cx="${px}" cy="${py}" r="7" fill="${ORANGE_NEEDLE}"/>
-      <circle cx="${px}" cy="${py}" r="3" fill="#2d3748"/>
+      <line x1="${pivotHorizontal}" y1="${pivotVertical - 5}" x2="${pivotHorizontal}" y2="${tipVertical + 4}" stroke="rgba(255,255,255,0.40)" stroke-width="0.8"/>
+      <circle cx="${pivotHorizontal}" cy="${pivotVertical}" r="7" fill="${ORANGE_NEEDLE}"/>
+      <circle cx="${pivotHorizontal}" cy="${pivotVertical}" r="3" fill="#2d3748"/>
     `
   };
 }
 
-/** Gives the orange PPM needle (R244 G144 B44). */
-export function wbsOrangePpmNeedle(px: number, py: number, R: number): NeedleParts {
-  const topY = py - (R + 34);
+/** Gives the orange PPM (Peak Programme Meter) needle (R244 G144 B44). */
+export function wbsOrangePpmNeedle(pivotHorizontal: number, pivotVertical: number, radius: number): NeedleParts {
+  const topVertical = pivotVertical - (radius + 34);
   return {
-    shadow: ppmNeedleShadow(px, py, topY),
+    shadow: ppmNeedleShadow(pivotHorizontal, pivotVertical, topVertical),
     body: `
-      <line x1="${px}" y1="${py}" x2="${px}" y2="${topY}" stroke="rgba(244, 144, 44, 0.28)" stroke-width="7.5" stroke-linecap="round"/>
-      <line x1="${px}" y1="${py}" x2="${px}" y2="${topY}" stroke="${ORANGE_NEEDLE}" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="${px}" cy="${py}" r="7" fill="#141008"/>
-      <circle cx="${px}" cy="${py}" r="3" fill="${ORANGE_NEEDLE}"/>
+      <line x1="${pivotHorizontal}" y1="${pivotVertical}" x2="${pivotHorizontal}" y2="${topVertical}" stroke="rgba(244, 144, 44, 0.28)" stroke-width="7.5" stroke-linecap="round"/>
+      <line x1="${pivotHorizontal}" y1="${pivotVertical}" x2="${pivotHorizontal}" y2="${topVertical}" stroke="${ORANGE_NEEDLE}" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${pivotHorizontal}" cy="${pivotVertical}" r="7" fill="#141008"/>
+      <circle cx="${pivotHorizontal}" cy="${pivotVertical}" r="3" fill="${ORANGE_NEEDLE}"/>
     `
   };
 }
