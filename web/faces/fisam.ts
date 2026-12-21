@@ -12,14 +12,19 @@ import { R } from '../../../src/views/xtm/layout/wbs-layout';
 import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
 import { VU_RED } from './vu-scale';
 
-/** Gives the SVG (Scalable Vector Graphics) of the two VU legends: black above −7, red above +1. */
+/**
+ * Gives the SVG (Scalable Vector Graphics) of the two VU legends: the red one above +1, the black one its mirror on the
+ * left, on the same line (user, 2026-12-21: "the VU on the left need to go left more and down to align vertically with
+ * the other vu text"; it stood higher, above −7).
+ */
 function legend(faceContext: FaceCtx): string {
   const { P: project, ink } = faceContext;
-  // The black VU is above the −7 tick and the red VU above the +1 tick (clear of −10).
-  const leftAngle = vuAngle(vuFrac(-7), true);
   const rightAngle = vuAngle(vuFrac(1), true);
-  const [leftHorizontal, leftVertical] = project(leftAngle, R + 72);
   const [rightHorizontal, rightVertical] = project(rightAngle, R + 72);
+  // the pivot's across: the black VU is the red one mirrored about it
+  const [pivotHorizontal] = project(0, 0);
+  const leftHorizontal = 2 * pivotHorizontal - rightHorizontal;
+  const leftVertical = rightVertical;
   // No text on the lower half of the VU face.
   return `<text x="${leftHorizontal.toFixed(1)}" y="${leftVertical.toFixed(1)}" font-size="28" font-weight="800" text-anchor="middle" fill="${ink}" font-family="'Arial Narrow', Arial, sans-serif">VU</text>
               <text x="${rightHorizontal.toFixed(1)}" y="${rightVertical.toFixed(1)}" font-size="28" font-weight="800" text-anchor="middle" fill="${VU_RED}" font-family="'Arial Narrow', Arial, sans-serif">VU</text>`;
