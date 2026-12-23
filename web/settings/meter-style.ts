@@ -36,15 +36,19 @@ export function getDefaultMeterForMode(): string {
   return 'fisam';                                                              // Ward-Beck.com: the Sifam.
 }
 
+/** Gives the meter style of the current theme: MXL (Media eXchange Layer) its square meters, else the stored choice, else the theme's default. */
+export function getMeterForMode(): string {
+  // MXL: always its square meters, whatever the user selected before (user, 2026-12-04: "all the MXL meters should be square").
+  if (document.body.classList.contains('theme-mxl')) return 'mxl_square';
+  const stored = readStorage(getMeterKey());
+  return (stored === 'sifam') ? 'fisam' : (stored === 'simpson' || stored === 'pimsom') ? 'pimson' : (stored || getDefaultMeterForMode());
+}
+
 /** Sets the meter style of the current theme (stored or default) and the selector. Why: a theme change must show the theme's face. */
 export function applyModeMeter(appContext: AppContext, selectMeterStyle?: HTMLSelectElement | null): void {
   const { model, audio, view } = appContext;
-  const key = getMeterKey();
-  const defaultMeter = getDefaultMeterForMode();
-  const stored = readStorage(key);
-  // MXL: always its square meters, whatever the user selected before (user, 2026-12-04: "all the MXL meters should be square").
   const mxl = document.body.classList.contains('theme-mxl');
-  const meter = mxl ? 'mxl_square' : (stored === 'sifam') ? 'fisam' : (stored === 'simpson' || stored === 'pimsom') ? 'pimson' : (stored || defaultMeter);
+  const meter = getMeterForMode();
   if (meter !== model.meterStyle) {
     model.meterStyle = meter as any;
     audio.setVuStyle(meter);
