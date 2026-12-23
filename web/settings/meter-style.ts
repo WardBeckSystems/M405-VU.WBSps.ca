@@ -21,6 +21,7 @@ export function getMeterKey(): string {
   if (document.body.classList.contains('theme-wbs-ca')) return 'xtm.meter.v2.wbsca';
   if (document.body.classList.contains('theme-wbs-uk')) return 'xtm.meter.v2.wbsuk';
   if (document.body.classList.contains('theme-leitch')) return 'xtm.meter.v2.leitch';
+  if (document.body.classList.contains('theme-norcy')) return 'xtm.meter.v2.norcy';
   if (document.body.classList.contains('theme-mxl')) return 'xtm.meter.v2.mxl';
   if (document.body.classList.contains('theme-apk')) return 'xtm.meter.v2.apk';
   return 'xtm.meter.v2.wbsdark';
