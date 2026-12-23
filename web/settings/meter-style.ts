@@ -6,7 +6,7 @@
  * applyModeMeter) and src/app/model-bindings.ts (getMeterKey).
  */
 
-import { type AppContext, saveAppConfig } from '../../../src/app/app-context';
+import { type AppContext, saveApplicationConfiguration } from '../../../src/app/app-context';
 import type { DrawerControls } from '../../../src/app/dom-refs';
 
 /** Reads localStorage, or null when storage is blocked. */
@@ -100,7 +100,7 @@ export function initMeterStyle(appContext: AppContext, drawerControls: DrawerCon
     selectVuBallistics.value = audio.vuBallisticPreset || 'standard_vu';
     selectVuBallistics.addEventListener('change', (changeEvent: any) => {
       audio.setVuBallisticPreset(changeEvent.target.value);
-      saveAppConfig(appContext);
+      saveApplicationConfiguration(appContext);
     });
   }
 }
