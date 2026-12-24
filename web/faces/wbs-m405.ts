@@ -10,11 +10,11 @@
  *
  * Why: the face of Ward-Beck.ca (meter-style.ts). Used by: faces/index.ts.
  */
-import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
+import type { FaceContext, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
 import { ppmNeedleShadow } from '../../../src/views/xtm/lib/needle';
-import { R, MW } from '../../../src/views/xtm/layout/wbs-layout';
-import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
+import { SCALE_RADIUS, METER_WIDTH } from '../../../src/views/xtm/layout/wbs-layout';
+import { vuAngle, vuFraction } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 import { VU_RED } from './vu-scale';
 
@@ -35,49 +35,49 @@ const PERCENT_POINTS = [
 ];
 
 /** Gives the SVG (Scalable Vector Graphics) of the two turned VU labels. */
-function legend(faceContext: FaceCtx): string {
-  const { ink, x0: faceLeft, y0: faceTop } = faceContext;
+function legend(faceContext: FaceContext): string {
+  const { ink, left: faceLeft, top: faceTop } = faceContext;
   // 10 pixels further out than the old 60 (user, 2026-12-05: "move the VU meter away from center 10 pixel"): clear of −10 and +1.
-  const leftHorizontal = faceLeft + 50, rightHorizontal = faceLeft + MW - 50, textVertical = faceTop + 52;
+  const leftHorizontal = faceLeft + 50, rightHorizontal = faceLeft + METER_WIDTH - 50, textVertical = faceTop + 52;
   return `
     <text x="${leftHorizontal.toFixed(0)}" y="${textVertical.toFixed(0)}" font-size="24" font-weight="700" fill="${ink}" transform="rotate(-26, ${leftHorizontal.toFixed(0)}, ${textVertical.toFixed(0)})" letter-spacing="0.5">VU</text>
     <text x="${rightHorizontal.toFixed(0)}" y="${textVertical.toFixed(0)}" font-size="24" font-weight="700" fill="${VU_RED}" transform="rotate(26, ${rightHorizontal.toFixed(0)}, ${textVertical.toFixed(0)})" letter-spacing="0.5" text-anchor="end">VU</text>`;
 }
 
 /** Gives the SVG of the M405 scale. Why: its modulation scale starts at 20 % and its dots are lower than the shared VU scale. */
-export function renderWbsM405Scale(faceContext: FaceCtx): string {
-  const { P: project, arc, ink } = faceContext;
+export function renderWbsM405Scale(faceContext: FaceContext): string {
+  const { polar: project, arc, ink } = faceContext;
   const isFisam = faceContext.isFisam ?? faceContext.isSifam ?? false;
   const redBandColour = VU_RED;
   let svg = '';
 
   // 1. The black scale arc (−20 … 0 VU).
-  svg += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R, 3.8, ink);
+  svg += arc(vuAngle(vuFraction(-20), isFisam), vuAngle(vuFraction(0), isFisam), SCALE_RADIUS, 3.8, ink);
 
   // 2. The red overload bar (0 … +3 VU).
-  svg += arc(vuAngle(vuFrac(0), isFisam), vuAngle(vuFrac(3), isFisam), R + 3, 10, redBandColour);
+  svg += arc(vuAngle(vuFraction(0), isFisam), vuAngle(vuFraction(3), isFisam), SCALE_RADIUS + 3, 10, redBandColour);
 
   // 3. The intermediate ticks.
   INTERMEDIATE_TICKS.forEach(vuValue => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
     const tickLength = Math.abs(vuValue) <= 3 ? 12 : 14;
     const colour = vuValue > 0 ? redBandColour : ink;
-    svg += tickLine(project, angle, R, R + tickLength, colour, Math.abs(vuValue) <= 3 ? '2.5' : '3');
+    svg += tickLine(project, angle, SCALE_RADIUS, SCALE_RADIUS + tickLength, colour, Math.abs(vuValue) <= 3 ? '2.5' : '3');
   });
 
   // 4. The major ticks and the numerals.
   MAJOR_TICKS.forEach(vuValue => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
-    const [textHorizontal, textVertical] = project(angle, R + 46);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
+    const [textHorizontal, textVertical] = project(angle, SCALE_RADIUS + 46);
     const colour = vuValue > 0 ? redBandColour : ink;
-    svg += tickLine(project, angle, R, R + 24, colour, '4.2') + `
+    svg += tickLine(project, angle, SCALE_RADIUS, SCALE_RADIUS + 24, colour, '4.2') + `
       <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 8).toFixed(1)}" font-size="26" font-weight="700" text-anchor="middle" fill="${colour}">${vuValue > 0 ? '+' + vuValue : vuValue}</text>`;
   });
 
   // 5. The lower modulation scale in percent (20 … 100 %).
   PERCENT_POINTS.forEach(({ pc: percent, d: vuValue }) => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
-    const [dotHorizontal, dotVertical] = project(angle, R - 10), [textHorizontal, textVertical] = project(angle, R - 34);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
+    const [dotHorizontal, dotVertical] = project(angle, SCALE_RADIUS - 10), [textHorizontal, textVertical] = project(angle, SCALE_RADIUS - 34);
     svg += `<circle cx="${dotHorizontal.toFixed(1)}" cy="${dotVertical.toFixed(1)}" r="3.8" fill="${ink}"/>
       <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 6).toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="${ink}">${percent}</text>`;
   });

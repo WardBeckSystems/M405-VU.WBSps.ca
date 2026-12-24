@@ -5,16 +5,16 @@
  *
  * Why: the default face for a style without its own face. Used by: faces/index.ts, standard-vu.ts, mccurdy-vu.ts.
  */
-import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
+import type { FaceContext, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
 import { ppmNeedleShadow } from '../../../src/views/xtm/lib/needle';
-import { MW } from '../../../src/views/xtm/layout/wbs-layout';
+import { METER_WIDTH } from '../../../src/views/xtm/layout/wbs-layout';
 import { VU_RED } from './vu-scale';
 
 /** Gives the SVG (Scalable Vector Graphics) of the two VU legends in the upper corners: black at the left, red at the right. */
-function legend(faceContext: FaceCtx): string {
-  const { ink, x0: faceLeft, y0: faceTop } = faceContext;
-  const centreHorizontal = faceLeft + MW / 2;
+function legend(faceContext: FaceContext): string {
+  const { ink, left: faceLeft, top: faceTop } = faceContext;
+  const centreHorizontal = faceLeft + METER_WIDTH / 2;
   return `<text x="${(centreHorizontal - 165).toFixed(0)}" y="${faceTop + 58}" font-size="26" font-weight="800" fill="${ink}">VU</text>
               <text x="${(centreHorizontal + 165).toFixed(0)}" y="${faceTop + 58}" font-size="26" font-weight="800" fill="${VU_RED}" text-anchor="end">VU</text>`;
 }

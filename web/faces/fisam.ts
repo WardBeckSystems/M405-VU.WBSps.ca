@@ -5,11 +5,11 @@
  *
  * Why: the face of Ward-Beck.com and McCurdy.com (meter-style.ts). Used by: faces/index.ts.
  */
-import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
+import type { FaceContext, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
 import { ppmNeedleShadow } from '../../../src/views/xtm/lib/needle';
-import { R } from '../../../src/views/xtm/layout/wbs-layout';
-import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
+import { SCALE_RADIUS } from '../../../src/views/xtm/layout/wbs-layout';
+import { vuAngle, vuFraction } from '../../../src/views/xtm/lib/scale-math';
 import { VU_RED } from './vu-scale';
 
 /**
@@ -17,10 +17,10 @@ import { VU_RED } from './vu-scale';
  * left, on the same line (user, 2026-12-21: "the VU on the left need to go left more and down to align vertically with
  * the other vu text"; it stood higher, above −7).
  */
-function legend(faceContext: FaceCtx): string {
-  const { P: project, ink } = faceContext;
-  const rightAngle = vuAngle(vuFrac(1), true);
-  const [rightHorizontal, rightVertical] = project(rightAngle, R + 72);
+function legend(faceContext: FaceContext): string {
+  const { polar: project, ink } = faceContext;
+  const rightAngle = vuAngle(vuFraction(1), true);
+  const [rightHorizontal, rightVertical] = project(rightAngle, SCALE_RADIUS + 72);
   // the pivot's across: the black VU is the red one mirrored about it
   const [pivotHorizontal] = project(0, 0);
   const leftHorizontal = 2 * pivotHorizontal - rightHorizontal;

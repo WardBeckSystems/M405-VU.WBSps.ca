@@ -10,10 +10,10 @@
  *
  * Why: the face of McCurdyRadio.ca (meter-style.ts). Used by: faces/index.ts.
  */
-import type { FaceCtx, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
+import type { FaceContext, VuFaceStyle } from '../../../src/views/xtm/faces/face-types';
 import type { NeedleParts } from '../../../src/views/xtm/lib/needle';
-import { R, MW } from '../../../src/views/xtm/layout/wbs-layout';
-import { vuAngle, vuFrac } from '../../../src/views/xtm/lib/scale-math';
+import { SCALE_RADIUS, METER_WIDTH } from '../../../src/views/xtm/layout/wbs-layout';
+import { vuAngle, vuFraction } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 import { PIMSON_STYLE } from './pimson';
 import { renderMcCurdyVuBadge } from '../skins/mccurdy/vu-badge';
@@ -38,46 +38,46 @@ const PERCENT_POINTS = [
 ];
 
 /** Gives the SVG (Scalable Vector Graphics) of the two VU legends in the McCurdy colours. */
-function legend(faceContext: FaceCtx): string {
-  const { x0: faceLeft, y0: faceTop } = faceContext;
+function legend(faceContext: FaceContext): string {
+  const { left: faceLeft, top: faceTop } = faceContext;
   return `<text x="${(faceLeft + 58).toFixed(0)}" y="${faceTop + 64}" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#524a3e" letter-spacing="0.5">VU</text>
-          <text x="${(faceLeft + MW - 58).toFixed(0)}" y="${faceTop + 64}" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#b83b2a" letter-spacing="0.5" text-anchor="end">VU</text>`;
+          <text x="${(faceLeft + METER_WIDTH - 58).toFixed(0)}" y="${faceTop + 64}" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#b83b2a" letter-spacing="0.5" text-anchor="end">VU</text>`;
 }
 
 /** Gives the SVG of the McCurdy scale. Why: its colours, line widths and lower arc are not the shared VU scale's. */
-export function renderMcCurdyScale(faceContext: FaceCtx): string {
-  const { P: project, arc } = faceContext;
+export function renderMcCurdyScale(faceContext: FaceContext): string {
+  const { polar: project, arc } = faceContext;
   const isFisam = faceContext.isFisam ?? faceContext.isSifam ?? false;
   let svg = '';
 
   // 1. The upper scale arcs: −20 … 0 VU in black ink (#2d2924), 0 … +3 VU in red (#c83728).
-  svg += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R, 2.0, MCCURDY_INK);
-  svg += arc(vuAngle(vuFrac(0), isFisam), vuAngle(vuFrac(3), isFisam), R + 1, 3.2, MCCURDY_RED);
+  svg += arc(vuAngle(vuFraction(-20), isFisam), vuAngle(vuFraction(0), isFisam), SCALE_RADIUS, 2.0, MCCURDY_INK);
+  svg += arc(vuAngle(vuFraction(0), isFisam), vuAngle(vuFraction(3), isFisam), SCALE_RADIUS + 1, 3.2, MCCURDY_RED);
 
   // 2. The intermediate ticks (−15 … +2.5 VU).
   INTERMEDIATE_TICKS.forEach(vuValue => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
     const tickLength = Math.abs(vuValue) <= 3 ? 12 : 14;
     const colour = vuValue > 0 ? MCCURDY_RED : MCCURDY_INK;
-    svg += tickLine(project, angle, R, R + tickLength, colour, Math.abs(vuValue) <= 3 ? '2.2' : '2.6');
+    svg += tickLine(project, angle, SCALE_RADIUS, SCALE_RADIUS + tickLength, colour, Math.abs(vuValue) <= 3 ? '2.2' : '2.6');
   });
 
   // 3. The major ticks and the numerals (−20 … +3 VU).
   MAJOR_TICKS.forEach(vuValue => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
-    const [textHorizontal, textVertical] = project(angle, R + 44);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
+    const [textHorizontal, textVertical] = project(angle, SCALE_RADIUS + 44);
     const colour = vuValue >= 0 ? MCCURDY_RED : MCCURDY_INK;
-    svg += tickLine(project, angle, R, R + 22, colour, '3.2') + `
+    svg += tickLine(project, angle, SCALE_RADIUS, SCALE_RADIUS + 22, colour, '3.2') + `
       <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 8).toFixed(1)}" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="${colour}">${vuValue > 0 ? '+' + vuValue : vuValue}</text>`;
   });
 
   // 4. The lower modulation arc under the percentage scale (0 … 100 %).
-  svg += arc(vuAngle(vuFrac(-20), isFisam), vuAngle(vuFrac(0), isFisam), R - 10, 1.8, MCCURDY_INK);
+  svg += arc(vuAngle(vuFraction(-20), isFisam), vuAngle(vuFraction(0), isFisam), SCALE_RADIUS - 10, 1.8, MCCURDY_INK);
 
   // 5. The dots and the numbers of the percentage sub-scale (0, 20, 40, 60, 80, 100 %).
   PERCENT_POINTS.forEach(({ pc: percent, d: vuValue }) => {
-    const angle = vuAngle(vuFrac(vuValue), isFisam);
-    const [dotHorizontal, dotVertical] = project(angle, R - 10), [textHorizontal, textVertical] = project(angle, R - 32);
+    const angle = vuAngle(vuFraction(vuValue), isFisam);
+    const [dotHorizontal, dotVertical] = project(angle, SCALE_RADIUS - 10), [textHorizontal, textVertical] = project(angle, SCALE_RADIUS - 32);
     const colour = percent === 100 ? MCCURDY_RED : MCCURDY_INK;
     svg += `<circle cx="${dotHorizontal.toFixed(1)}" cy="${dotVertical.toFixed(1)}" r="3.2" fill="${colour}"/>
       <text x="${textHorizontal.toFixed(1)}" y="${(textVertical + 6).toFixed(1)}" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="${colour}">${percent}</text>`;
