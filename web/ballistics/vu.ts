@@ -10,18 +10,18 @@
  */
 
 import type { XtmAudioEngine } from '../../../src/audio/audio-engine';
-import type { VuCoeffConfig, VuStateChannel } from '../../../src/audio/engine/types';
+import type { VuMovementConfiguration, VuStateChannel } from '../../../src/audio/engine/types';
 import { VU_BALLISTICS_LIBRARY } from '../ballistics-library';
 
 /** The movement when the active style has no coefficients. Why: a fallback. */
-export const DEFAULT_VU_MOVEMENT: VuCoeffConfig = { f0: 2.16, zeta: 0.815 };
+export const DEFAULT_VU_MOVEMENT: VuMovementConfiguration = { naturalFrequency: 2.16, zeta: 0.815 };
 
 /** The VU scale factor, calibrated to 0.000 VU at the −18 dBFS reference level. Why: the same as `VU_AVERAGE_SCALE` in assembly/constants.ts. */
-export const VU_K_AVG = 8.8458296;
+export const VU_AVERAGE_SCALE = 8.8458296;
 
-/** Gives the movement (f0, zeta) of the active VU style. Why: the coefficients and the WASM use it. */
-export function activeVuMovement(engine: XtmAudioEngine): VuCoeffConfig {
-  return engine.vuCoeffs[engine.vuStyle] || { f0: DEFAULT_VU_MOVEMENT.f0, zeta: DEFAULT_VU_MOVEMENT.zeta };
+/** Gives the movement (naturalFrequency, zeta) of the active VU style. Why: the coefficients and the WASM use it. */
+export function activeVuMovement(engine: XtmAudioEngine): VuMovementConfiguration {
+  return engine.vuCoeffs[engine.vuStyle] || { naturalFrequency: DEFAULT_VU_MOVEMENT.naturalFrequency, zeta: DEFAULT_VU_MOVEMENT.zeta };
 }
 
 /** Calculates the biquad coefficients of the VU movement for the sample rate `sampleRate`, into the engine. Why: the JS needle (vuStep) uses them. */
@@ -29,7 +29,7 @@ export function computeVuCoefficients(engine: XtmAudioEngine, sampleRate: number
   const samplePeriod = 1.0 / sampleRate;
   const bilinearScale = 2.0 / samplePeriod;
   const movement = activeVuMovement(engine);
-  const angularFrequency = 2.0 * Math.PI * movement.f0;
+  const angularFrequency = 2.0 * Math.PI * movement.naturalFrequency;
   const denominator0 = bilinearScale * bilinearScale + 2.0 * movement.zeta * angularFrequency * bilinearScale + angularFrequency * angularFrequency;
 
   engine.vuB0 = (angularFrequency * angularFrequency) / denominator0;
@@ -40,19 +40,19 @@ export function computeVuCoefficients(engine: XtmAudioEngine, sampleRate: number
 }
 
 /** Moves one VU channel by one sample of rectified, calibrated input, and keeps it between the pin stops. Why: the JS needle when the WASM is not loaded. */
-export function vuStep(engine: XtmAudioEngine, channel: VuStateChannel, vuIn: number): void {
-  const output = engine.vuB0 * vuIn + engine.vuB1 * channel.x1 + engine.vuB2 * channel.x2
-              - engine.vuA1 * channel.y1 - engine.vuA2 * channel.y2;
-  channel.x2 = channel.x1;
-  channel.x1 = vuIn;
-  channel.y2 = channel.y1;
-  channel.y1 = output;
-  channel.p = Math.max(-0.03, Math.min(1.15, output));
+export function vuStep(engine: XtmAudioEngine, channel: VuStateChannel, rectifiedInput: number): void {
+  const output = engine.vuB0 * rectifiedInput + engine.vuB1 * channel.input1 + engine.vuB2 * channel.input2
+              - engine.vuA1 * channel.output1 - engine.vuA2 * channel.output2;
+  channel.input2 = channel.input1;
+  channel.input1 = rectifiedInput;
+  channel.output2 = channel.output1;
+  channel.output1 = output;
+  channel.needlePosition = Math.max(-0.03, Math.min(1.15, output));
 }
 
 /** Gives the VU decibels of a needle position (0.708 = 0 VU), or −Infinity near zero. Why: the readings and the API
  * (Application Programming Interface) show decibels. */
-export function vuDbOf(needlePosition: number): number {
+export function vuDecibelsOf(needlePosition: number): number {
   return needlePosition > 0.005 ? 20 * Math.log10(needlePosition) + 3 : -Infinity;
 }
 
@@ -65,7 +65,7 @@ export function setVuStyle(engine: XtmAudioEngine, style: 'pimson' | 'pimsom' | 
   engine.calculateCoefficients();
   const movement = activeVuMovement(engine);
   if (engine.wasmDsp && engine.wasmDsp.ready) {
-    engine.wasmDsp.setVuBallistics(movement.f0, movement.zeta);
+    engine.wasmDsp.setVuBallistics(movement.naturalFrequency, movement.zeta);
   }
 }
 
@@ -73,9 +73,9 @@ export function setVuStyle(engine: XtmAudioEngine, style: 'pimson' | 'pimsom' | 
 export function setVuBallisticPreset(engine: XtmAudioEngine, presetKey: string): void {
   const preset = VU_BALLISTICS_LIBRARY[presetKey] || VU_BALLISTICS_LIBRARY.standard_vu;
   engine.vuBallisticPreset = preset.id;
-  engine.vuCoeffs[engine.vuStyle] = { f0: preset.f0, zeta: preset.zeta };
+  engine.vuCoeffs[engine.vuStyle] = { naturalFrequency: preset.naturalFrequency, zeta: preset.zeta };
   engine.calculateCoefficients();
   if (engine.wasmDsp && engine.wasmDsp.ready) {
-    engine.wasmDsp.setVuBallistics(preset.f0, preset.zeta);
+    engine.wasmDsp.setVuBallistics(preset.naturalFrequency, preset.zeta);
   }
 }

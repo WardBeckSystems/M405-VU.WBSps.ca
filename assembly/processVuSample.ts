@@ -8,8 +8,8 @@
 import { VU_AVERAGE_SCALE, VU_NEEDLE_LOWEST, VU_NEEDLE_HIGHEST } from "./constants";
 import {
   vuNumerator0, vuNumerator1, vuNumerator2, vuDenominator1, vuDenominator2,
-  vuInput1Left, vuInput2Left, vuOutput1Left, vuOutput2Left, vu_p_L,
-  vuInput1Right, vuInput2Right, vuOutput1Right, vuOutput2Right, vu_p_R,
+  vuInput1Left, vuInput2Left, vuOutput1Left, vuOutput2Left, vuNeedleLeft,
+  vuInput1Right, vuInput2Right, vuOutput1Right, vuOutput2Right, vuNeedleRight,
 } from "./state";
 
 /** Moves the two needles by one sample of rectified input (left, right), and keeps them between the pin stops. Why: the VU reading of the meter. */
@@ -22,7 +22,7 @@ export function processVuSample(rectifiedLeft: f64, rectifiedRight: f64): void {
   vuInput1Left = inputLeft;
   vuOutput2Left = vuOutput1Left;
   vuOutput1Left = outputLeft;
-  vu_p_L = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputLeft));
+  vuNeedleLeft = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputLeft));
 
   const inputRight: f64 = rectifiedRight * VU_AVERAGE_SCALE;
   const outputRight: f64 = vuNumerator0 * inputRight + vuNumerator1 * vuInput1Right + vuNumerator2 * vuInput2Right - vuDenominator1 * vuOutput1Right - vuDenominator2 * vuOutput2Right;
@@ -30,5 +30,5 @@ export function processVuSample(rectifiedLeft: f64, rectifiedRight: f64): void {
   vuInput1Right = inputRight;
   vuOutput2Right = vuOutput1Right;
   vuOutput1Right = outputRight;
-  vu_p_R = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputRight));
+  vuNeedleRight = Math.max(VU_NEEDLE_LOWEST, Math.min(VU_NEEDLE_HIGHEST, outputRight));
 }

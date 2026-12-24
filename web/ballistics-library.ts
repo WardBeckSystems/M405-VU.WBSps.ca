@@ -7,19 +7,19 @@
  * Why: the user selects a movement in the settings. Used by: web/ballistics/vu.ts (setVuBallisticPreset).
  */
 
-/** One movement: its id, name, standard, attack and release (milliseconds), natural frequency `f0` (hertz), damping zeta and notes. */
+/** One movement: its id, name, standard, attack and release (milliseconds), `naturalFrequency` (hertz), damping zeta and notes. */
 export interface VuBallisticPreset {
   id: string;
   name: string;
   standard: string;
   attackMs: number;
   releaseMs: number;
-  f0: number;
+  naturalFrequency: number;
   zeta: number;
   notes: string;
 }
 
-/** The movements by key. Why: the VU BALLISTICS selector shows them, and f0 and zeta set the needle. */
+/** The movements by key. Why: the VU BALLISTICS selector shows them, and naturalFrequency and zeta set the needle. */
 export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
   standard_vu: {
     id: 'standard_vu',
@@ -27,7 +27,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'ANSI C16.5-1942',
     attackMs: 300,
     releaseMs: 300,
-    f0: 2.16,
+    naturalFrequency: 2.16,
     zeta: 0.815,
     notes: 'ANSI C16.5-1942. Philosophy: Approximates perceived loudness. 0 VU = +4 dBu (-18 dBFS). 300ms attack/decay, 1-1.5% overshoot.'
   },
@@ -37,7 +37,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Studio Console',
     attackMs: 200,
     releaseMs: 800,
-    f0: 2.80,
+    naturalFrequency: 2.80,
     zeta: 0.750,
     notes: 'Studio Console Standard. 200ms attack, 800ms release.'
   },
@@ -47,7 +47,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Transient Monitor',
     attackMs: 50,
     releaseMs: 200,
-    f0: 5.50,
+    naturalFrequency: 5.50,
     zeta: 0.707,
     notes: 'Fast response for tracking percussive drum transients.'
   },
@@ -57,7 +57,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Damped Movement',
     attackMs: 500,
     releaseMs: 2000,
-    f0: 1.40,
+    naturalFrequency: 1.40,
     zeta: 0.850,
     notes: 'Slow response with heavy damped needle inertia.'
   },
@@ -67,7 +67,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Galvanometer Drift',
     attackMs: 1000,
     releaseMs: 4000,
-    f0: 0.80,
+    naturalFrequency: 0.80,
     zeta: 0.900,
     notes: 'Very heavy needle movement simulating vintage mechanical galvanometer drift.'
   },
@@ -77,7 +77,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Master Bus Console',
     attackMs: 300,
     releaseMs: 1500,
-    f0: 1.90,
+    naturalFrequency: 1.90,
     zeta: 0.800,
     notes: 'Master console broadcast monitoring with extended release.'
   },
@@ -87,7 +87,7 @@ export const VU_BALLISTICS_LIBRARY: Record<string, VuBallisticPreset> = {
     standard: 'Dynamics GR',
     attackMs: 10,
     releaseMs: 100,
-    f0: 9.00,
+    naturalFrequency: 9.00,
     zeta: 0.707,
     notes: 'Ultra-fast gain reduction dynamics.'
   }

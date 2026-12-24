@@ -2,7 +2,7 @@
 /**
  * The meter style (the VU (Volume Unit) face) of each theme, and the METER STYLE and VU BALLISTICS selectors.
  *
- * Why: each theme has its default face and remembers its own choice. Used by: the XTM's (Ward-Beck XTM console) src/app.ts (initMeterStyle,
+ * Why: each theme has its default face and remembers its own choice. Used by: the XTM's (Ward-Beck XTM console) src/app.ts (initialiseMeterStyle,
  * applyModeMeter) and src/app/model-bindings.ts (getMeterKey).
  */
 
@@ -63,7 +63,7 @@ export function applyModeMeter(appContext: AppContext, selectMeterStyle?: HTMLSe
 }
 
 /** Connects the theme changes, the logo push reset and the two selectors. Why: app.ts calls it once at start. */
-export function initMeterStyle(appContext: AppContext, drawerControls: DrawerControls): void {
+export function initialiseMeterStyle(appContext: AppContext, drawerControls: DrawerControls): void {
   const { model, audio, view } = appContext;
   const { selectMeterStyle } = drawerControls;
 

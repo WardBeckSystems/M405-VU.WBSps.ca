@@ -66,11 +66,11 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 | Export | File | What it is |
 |---|---|---|
 | `const DEFAULT_VU_MOVEMENT` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | The movement when the active style has no coefficients. |
-| `const VU_K_AVG` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | The VU scale factor, calibrated to 0.000 VU at the −18 dBFS reference level. |
-| `activeVuMovement(engine)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the movement (f0, zeta) of the active VU style. |
+| `const VU_AVERAGE_SCALE` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | The VU scale factor, calibrated to 0.000 VU at the −18 dBFS reference level. |
+| `activeVuMovement(engine)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the movement (naturalFrequency, zeta) of the active VU style. |
 | `computeVuCoefficients(engine, fs)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Calculates the biquad coefficients of the VU movement for the sample rate fs, into the engine. |
-| `vuStep(engine, st, vuIn)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Moves one VU channel by one sample of rectified, calibrated input, and keeps it between the pin stops. |
-| `vuDbOf(p)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the VU dB of a needle position (0.708 = 0 VU), or −Infinity near zero. |
+| `vuStep(engine, st, rectifiedInput)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Moves one VU channel by one sample of rectified, calibrated input, and keeps it between the pin stops. |
+| `vuDecibelsOf(needlePosition)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the VU dB of a needle position (0.708 = 0 VU), or −Infinity near zero. |
 | `setVuStyle(engine, style)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Sets the VU movement style: 'pimson' (classic amber, 300 ms) or 'fisam' (crisp, 200 ms); the old names map to them. |
 | `setVuBallisticPreset(engine, presetKey)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Sets a preset of the VU ballistics library on the active style (sourced from LikeDotAudio / APK.softapp.TEST.AUDIO.VuAnalog). |
 | `const VU_BALLISTICS_LIBRARY` | [web/ballistics-library.ts](web/ballistics-library.ts) | The movements by key. |
@@ -95,7 +95,7 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 | `getMeterKey()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the localStorage key of the meter style of the current theme. |
 | `getDefaultMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the default meter style of the current theme. |
 | `applyModeMeter(ctx, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style of the current theme (stored or default) and the selector. |
-| `initMeterStyle(ctx, refs)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes, the logo push reset and the two selectors. |
+| `initialiseMeterStyle(ctx, refs)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes, the logo push reset and the two selectors. |
 | `renderMcCurdyVuBadge(cx, cy, ink, isPpm)` | [web/skins/mccurdy/vu-badge.ts](web/skins/mccurdy/vu-badge.ts) | Gives the SVG of the two badges; the theme CSS (mc-com-only, mc-ca-only) shows one. isPpm: the light colours of a PPM dial. |
 | `const MC_VUFACE_GRADIENT` | [web/skins/mccurdy/vu-face-gradient.ts](web/skins/mccurdy/vu-face-gradient.ts) | The SVG linearGradient 'mc_vuface'. |
 
@@ -112,7 +112,7 @@ The example [docs/example.ts](docs/example.ts):
 import { computeVuCoefficients, vuStep } from '../web/ballistics/vu';
 
 const fs = 48000;
-const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { f0: 2.16, zeta: 0.815 } } };
+const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { naturalFrequency: 2.16, zeta: 0.815 } } };
 computeVuCoefficients(engine, fs);
 const st: any = { x1: 0, x2: 0, y1: 0, y2: 0, p: 0 };
 for (let i = 0; i < 0.3 * fs; i++) vuStep(engine, st, 1);
@@ -136,7 +136,7 @@ Build it with any TypeScript bundler, in the folder that holds this repo and the
 - **As a face**: the XTM mounts this repo as `VU.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  import { initMeterStyle, applyModeMeter } from '../VU.WBSps.ca/web/settings/meter-style';
+  import { initialiseMeterStyle, applyModeMeter } from '../VU.WBSps.ca/web/settings/meter-style';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -163,7 +163,7 @@ node tools/module-test.mjs VU.WBSps.ca
 |---|---|
 | `assembly/constants.ts` | The VU calibration (`VU_AVERAGE_SCALE`), the default movement and the pin stops |
 | `assembly/state.ts` | The biquad coefficients and the state of each channel |
-| `assembly/setVuBallistics.ts` | Calculates the biquad coefficients from f0 and zeta |
+| `assembly/setVuBallistics.ts` | Calculates the biquad coefficients from naturalFrequency and zeta |
 | `assembly/processVuSample.ts` | One sample of the needle for the two channels |
 | `web/ballistics/vu.ts` | The JavaScript needle (when the WASM is not loaded), the movement styles and the presets |
 | `web/ballistics-library.ts` | The movements: ANSI, console, fast, slow, … |

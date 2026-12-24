@@ -2,7 +2,7 @@
 import { computeVuCoefficients, vuStep } from '../web/ballistics/vu';
 
 const sampleRate = 48000;
-const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { f0: 2.16, zeta: 0.815 } } };
+const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { naturalFrequency: 2.16, zeta: 0.815 } } };
 computeVuCoefficients(engine, sampleRate);
 const channel: any = { x1: 0, x2: 0, y1: 0, y2: 0, p: 0 };
 for (let sampleIndex = 0; sampleIndex < 0.3 * sampleRate; sampleIndex++) vuStep(engine, channel, 1);
