@@ -61,43 +61,44 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 ### Face
 
 <details>
-<summary>33 exports</summary>
+<summary>34 exports</summary>
 
 | Export | File | What it is |
 |---|---|---|
 | `const DEFAULT_VU_MOVEMENT` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | The movement when the active style has no coefficients. |
 | `const VU_AVERAGE_SCALE` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | The VU scale factor, calibrated to 0.000 VU at the −18 dBFS reference level. |
 | `activeVuMovement(engine)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the movement (naturalFrequency, zeta) of the active VU style. |
-| `computeVuCoefficients(engine, fs)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Calculates the biquad coefficients of the VU movement for the sample rate fs, into the engine. |
-| `vuStep(engine, st, rectifiedInput)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Moves one VU channel by one sample of rectified, calibrated input, and keeps it between the pin stops. |
-| `vuDecibelsOf(needlePosition)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the VU dB of a needle position (0.708 = 0 VU), or −Infinity near zero. |
-| `setVuStyle(engine, style)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Sets the VU movement style: 'pimson' (classic amber, 300 ms) or 'fisam' (crisp, 200 ms); the old names map to them. |
+| `computeVuCoefficients(engine, sampleRate)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Calculates the biquad coefficients of the VU movement for the sample rate `sampleRate`, into the engine. |
+| `vuStep(engine, channel, rectifiedInput)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Moves one VU channel by one sample of rectified, calibrated input, and keeps it between the pin stops. |
+| `vuDecibelsOf(needlePosition)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Gives the VU decibels of a needle position (0.708 = 0 VU), or −Infinity near zero. |
+| `setVuStyle(engine, style)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Sets the VU movement style: 'pimson' (classic amber, 300 milliseconds) or 'fisam' (crisp, 200 milliseconds); the old names map to them. |
 | `setVuBallisticPreset(engine, presetKey)` | [web/ballistics/vu.ts](web/ballistics/vu.ts) | Sets a preset of the VU ballistics library on the active style (sourced from LikeDotAudio / APK.softapp.TEST.AUDIO.VuAnalog). |
 | `const VU_BALLISTICS_LIBRARY` | [web/ballistics-library.ts](web/ballistics-library.ts) | The movements by key. |
 | `const FISAM_STYLE` | [web/faces/fisam.ts](web/faces/fisam.ts) | The Fisam face style. |
 | `const SIFAM_STYLE` | [web/faces/fisam.ts](web/faces/fisam.ts) | The old name of the Fisam face style. |
 | `vuFaceStyle(meterStyle)` | [web/faces/index.ts](web/faces/index.ts) | Gives the face style of a meterStyle. |
-| `renderMcCurdyScale(ctx)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the SVG of the McCurdy scale. |
-| `mccurdyVuNeedle(px, py, R)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the McCurdy VU needle: a tapered shaft with a teardrop tip and a large pivot hub. |
-| `renderMcCurdyFaceLogo(cx, cy, ink)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the SVG of the McCurdy badge on a VU face. |
-| `const MCCURDY_VU_STYLE` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | The McCurdy face style, with its own scale and the Pimson PPM needle. |
+| `renderMcCurdyScale(faceContext)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the SVG of the McCurdy scale. |
+| `mccurdyVuNeedle(pivotHorizontal, pivotVertical, radius)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the McCurdy VU needle: a tapered shaft with a teardrop tip and a large pivot hub. |
+| `renderMcCurdyFaceLogo(centreHorizontal, centreVertical, ink)` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | Gives the SVG of the McCurdy badge on a VU face. |
+| `const MCCURDY_VU_STYLE` | [web/faces/mccurdy-vu.ts](web/faces/mccurdy-vu.ts) | The McCurdy face style, with its own scale and the Pimson PPM (Peak Programme Meter) needle. |
 | `const PIMSON_STYLE` | [web/faces/pimson.ts](web/faces/pimson.ts) | The Pimson face style. |
 | `const SIMPSON_STYLE` | [web/faces/pimson.ts](web/faces/pimson.ts) | An old name of the Pimson face style. |
 | `const PIMSOM_STYLE` | [web/faces/pimson.ts](web/faces/pimson.ts) | An old name of the Pimson face style. |
 | `const STANDARD_VU_STYLE` | [web/faces/standard-vu.ts](web/faces/standard-vu.ts) | The face style of the standard VU (the Pimson parts). |
 | `const VU_RED` | [web/faces/vu-scale.ts](web/faces/vu-scale.ts) | The red of the VU scale. |
-| `renderVuScale(ctx)` | [web/faces/vu-scale.ts](web/faces/vu-scale.ts) | Gives the SVG of the VU scale for a face. |
-| `renderWbsM405Scale(ctx)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the SVG of the M405 scale. |
-| `renderWbsM405FaceLogo(cx, cy, ink)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the SVG of the small WBS cartouche logo on the meter face. |
-| `wbsOrangeVuNeedle(px, py, R)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange VU needle (R244 G144 B44). |
-| `wbsOrangePpmNeedle(px, py, R)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange PPM needle (R244 G144 B44). |
+| `renderVuScale(faceContext)` | [web/faces/vu-scale.ts](web/faces/vu-scale.ts) | Gives the SVG (Scalable Vector Graphics) of the VU scale for a face. |
+| `renderWbsM405Scale(faceContext)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the SVG of the M405 scale. |
+| `renderWbsM405FaceLogo(centreHorizontal, centreVertical, ink)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the SVG of the small WBS cartouche logo on the meter face. |
+| `wbsOrangeVuNeedle(pivotHorizontal, pivotVertical, radius)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange VU needle (R244 G144 B44). |
+| `wbsOrangePpmNeedle(pivotHorizontal, pivotVertical, radius)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange PPM (Peak Programme Meter) needle (R244 G144 B44). |
 | `const WBS_M405_STYLE` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | The M405 face style, with its own scale. |
 | `getMeterKey()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the localStorage key of the meter style of the current theme. |
 | `getDefaultMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the default meter style of the current theme. |
-| `applyModeMeter(ctx, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style of the current theme (stored or default) and the selector. |
-| `initialiseMeterStyle(ctx, refs)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes, the logo push reset and the two selectors. |
-| `renderMcCurdyVuBadge(cx, cy, ink, isPpm)` | [web/skins/mccurdy/vu-badge.ts](web/skins/mccurdy/vu-badge.ts) | Gives the SVG of the two badges; the theme CSS (mc-com-only, mc-ca-only) shows one. isPpm: the light colours of a PPM dial. |
-| `const MC_VUFACE_GRADIENT` | [web/skins/mccurdy/vu-face-gradient.ts](web/skins/mccurdy/vu-face-gradient.ts) | The SVG linearGradient 'mc_vuface'. |
+| `getMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the meter style of the current theme: MXL (Media eXchange Layer) its square meters, else the stored choice, else the theme's default. |
+| `applyModeMeter(appContext, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style of the current theme (stored or default) and the selector. |
+| `initialiseMeterStyle(appContext, drawerControls)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes, the logo push reset and the two selectors. |
+| `renderMcCurdyVuBadge(centreHorizontal, centreVertical, ink, isPpm)` | [web/skins/mccurdy/vu-badge.ts](web/skins/mccurdy/vu-badge.ts) | Gives the SVG (Scalable Vector Graphics) of the two badges; the theme CSS (Cascading Style Sheets) (mc-com-only, mc-ca-only) shows one. |
+| `const MC_VUFACE_GRADIENT` | [web/skins/mccurdy/vu-face-gradient.ts](web/skins/mccurdy/vu-face-gradient.ts) | The SVG (Scalable Vector Graphics) linearGradient 'mc_vuface'. |
 
 </details>
 <!-- /made:hooks -->
@@ -108,15 +109,15 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 The example [docs/example.ts](docs/example.ts):
 
 ```ts
-// The needle after 0.3 s of a steady signal, 99 % of its end value
+// The needle after 0.3 seconds of a steady signal, 99 % of its end value
 import { computeVuCoefficients, vuStep } from '../web/ballistics/vu';
 
-const fs = 48000;
+const sampleRate = 48000;
 const engine: any = { vuStyle: 'pimson', vuCoeffs: { pimson: { naturalFrequency: 2.16, zeta: 0.815 } } };
-computeVuCoefficients(engine, fs);
-const st: any = { x1: 0, x2: 0, y1: 0, y2: 0, p: 0 };
-for (let i = 0; i < 0.3 * fs; i++) vuStep(engine, st, 1);
-console.log(st.p.toFixed(2)); // 0.99
+computeVuCoefficients(engine, sampleRate);
+const channel: any = { x1: 0, x2: 0, y1: 0, y2: 0, p: 0 };
+for (let sampleIndex = 0; sampleIndex < 0.3 * sampleRate; sampleIndex++) vuStep(engine, channel, 1);
+console.log(channel.p.toFixed(2)); // 0.99
 ```
 
 Build and test:
@@ -136,7 +137,7 @@ Build it with any TypeScript bundler, in the folder that holds this repo and the
 - **As a face**: the XTM mounts this repo as `VU.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  import { initialiseMeterStyle, applyModeMeter } from '../VU.WBSps.ca/web/settings/meter-style';
+  import { initialiseMeterStyle, applyModeMeter, getMeterForMode } from '../VU.WBSps.ca/web/settings/meter-style';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -184,6 +185,17 @@ The AssemblyScript in `assembly/` compiles with the rest of the meter DSP into o
 (`public/meter-dsp.wasm`) in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) (`npm run build:wasm`), where
 this repo is mounted as `VU.WBSps.ca/`. One function per file. The engine's shared parts (buffers, sample rate,
 calibration, `processBlock`) stay in the XTM's `assembly/core/`.
+
+## MIDI 2.0
+
+The draft profile is [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json) (generated). This
+module has no Tap plugin, thus it is not a MIDI (Musical Instrument Digital Interface) 2.0 device yet.
+
+## Install and deploy
+
+This repository does not install alone. In the XTM, `npm run build` compiles `assembly/` into the WebAssembly module
+and bundles the faces into `dist/`. The XTM maintainer publishes the XTM with `python3 deploy.py`. The meter needs no
+Audio Tap.
 
 ## Licence
 
