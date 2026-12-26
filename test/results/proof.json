@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:32:15Z",
+   "fingerprint": "076a49e62eda462a1f26ab4b0d3462b3a640e77b740b409a1a0b5c1d0267a985",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "c3f3bb030c7dfb5dfb7cb3e532b667b0db796459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "16250ee97850"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "skipped",
+   "why": "none listed",
+   "date": "2026-12-26T13:32:15Z",
+   "fingerprint": "076a49e62eda462a1f26ab4b0d3462b3a640e77b740b409a1a0b5c1d0267a985",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "c3f3bb030c7dfb5dfb7cb3e532b667b0db796459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "16250ee97850"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "pass",
+   "why": "1 view(s) as stored",
+   "date": "2026-12-26T13:32:15Z",
+   "fingerprint": "076a49e62eda462a1f26ab4b0d3462b3a640e77b740b409a1a0b5c1d0267a985",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "c3f3bb030c7dfb5dfb7cb3e532b667b0db796459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "16250ee97850"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 31 links, external skipped",
+   "date": "2026-12-26T13:32:15Z",
+   "fingerprint": "076a49e62eda462a1f26ab4b0d3462b3a640e77b740b409a1a0b5c1d0267a985",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "c3f3bb030c7dfb5dfb7cb3e532b667b0db796459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "16250ee97850"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:32:15Z",
+   "fingerprint": "076a49e62eda462a1f26ab4b0d3462b3a640e77b740b409a1a0b5c1d0267a985",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "c3f3bb030c7dfb5dfb7cb3e532b667b0db796459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "16250ee97850"
+  }
+ },
+ "sets": {
+  "16250ee97850": [
+   "VU.WBSps.ca/.github/workflows/links.yml",
+   "VU.WBSps.ca/LICENSE",
+   "VU.WBSps.ca/NOTICE",
+   "VU.WBSps.ca/README.md",
+   "VU.WBSps.ca/TEST.md",
+   "VU.WBSps.ca/assembly/constants.ts",
+   "VU.WBSps.ca/assembly/processVuSample.ts",
+   "VU.WBSps.ca/assembly/setVuBallistics.ts",
+   "VU.WBSps.ca/assembly/state.ts",
+   "VU.WBSps.ca/docs/bucket.png",
+   "VU.WBSps.ca/docs/example.ts",
+   "VU.WBSps.ca/docs/front.png",
+   "VU.WBSps.ca/docs/pcb.png",
+   "VU.WBSps.ca/midi/README.md",
+   "VU.WBSps.ca/midi/profile.json",
+   "VU.WBSps.ca/module-interface.json",
+   "VU.WBSps.ca/module.json",
+   "VU.WBSps.ca/test/golden/loudness.json",
+   "VU.WBSps.ca/test/module-test.json",
+   "VU.WBSps.ca/test/run.mjs",
+   "VU.WBSps.ca/web/ballistics-library.ts",
+   "VU.WBSps.ca/web/ballistics/vu.ts",
+   "VU.WBSps.ca/web/faces/fisam.ts",
+   "VU.WBSps.ca/web/faces/index.ts",
+   "VU.WBSps.ca/web/faces/mccurdy-vu.ts",
+   "VU.WBSps.ca/web/faces/pimson.ts",
+   "VU.WBSps.ca/web/faces/standard-vu.ts",
+   "VU.WBSps.ca/web/faces/vu-scale.ts",
+   "VU.WBSps.ca/web/faces/wbs-m405.ts",
+   "VU.WBSps.ca/web/settings/meter-style.ts",
+   "VU.WBSps.ca/web/skins/mccurdy/vu-badge.ts",
+   "VU.WBSps.ca/web/skins/mccurdy/vu-face-gradient.ts"
+  ]
+ }
+}
