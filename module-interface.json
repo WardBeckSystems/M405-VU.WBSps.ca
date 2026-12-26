@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "interfaceVersion": 1,
+  "path": "VU.WBSps.ca",
+  "shell": {
+    "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
+    "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
+  },
+  "takes": {
+    "shell": [
+      "assembly/core/state",
+      "src/app/app-context",
+      "src/app/dom-refs",
+      "src/audio/audio-engine",
+      "src/audio/engine/types",
+      "src/views/xtm/faces/face-types",
+      "src/views/xtm/layout/wbs-layout",
+      "src/views/xtm/lib/needle",
+      "src/views/xtm/lib/scale-math",
+      "src/views/xtm/lib/svg"
+    ],
+    "otherModules": [],
+    "packages": [],
+    "audioTapWorkspace": [],
+    "gitCrates": [],
+    "outside": []
+  },
+  "selfContained": true,
+  "notYet": []
+}
