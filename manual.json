@@ -1,0 +1,99 @@
+{
+  "modules": [
+    {
+      "model": "M405",
+      "name": "Extended Range VU Meter",
+      "purpose": "The M405 shows the average level of the sound, near to how loud a person hears it. Use it to line up with a tone and to keep speech and music at the same level.",
+      "works": "There are two dials above the buckets, one for channel A and one for channel B. They read the input that is selected, after the DR knob. The needle takes 300 ms to arrive, so it shows the body of the sound and not its short peaks. 0 VU is −18 dBFS. Read the peaks on the M433 beside it.",
+      "controls": [
+        {
+          "name": "Channel A dial",
+          "where": "Above the buckets, on the top part of the console",
+          "does": "Shows the level of the left channel from −20 to +3 VU. The part from 0 to +3 is red. The lower scale is in %.",
+          "match": [
+            "#xtm_meter_group_0"
+          ]
+        },
+        {
+          "name": "Channel B dial",
+          "where": "Above the buckets, on the top part of the console",
+          "does": "Shows the level of the right channel on the same scale.",
+          "match": [
+            "#xtm_meter_group_2"
+          ]
+        },
+        {
+          "name": "DR",
+          "where": "On the console, near the dials",
+          "does": "Changes the sensitivity of the dials, not the sound. A click with Ctrl sets it to 0."
+        },
+        {
+          "name": "MOVEMENT and BALLISTICS",
+          "where": "In SETTINGS, METERS, VU",
+          "does": "Select how the needle moves. It starts with the standard movement of 300 ms."
+        },
+        {
+          "name": "LAMP, DIAL, NEEDLE and COLOUR",
+          "where": "In SETTINGS, METERS, VU",
+          "does": "Select how the dial looks."
+        },
+        {
+          "name": "GREEN NEEDLE",
+          "where": "In SETTINGS, METERS, VU",
+          "does": "Adds a green needle that shows each channel as a % of the stronger one."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "line up a feed",
+          "steps": [
+            "Ask the sender for a steady tone at the line-up level.",
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Make sure that DR is 0.",
+            "Turn the gain of the feed until both needles stand at 0 VU."
+          ],
+          "result": "The tone is at −18 dBFS on both channels."
+        },
+        {
+          "title": "set the level of a speaker",
+          "steps": [
+            "Select the microphone as the input.",
+            "Ask the person to speak in a normal voice.",
+            "Turn the gain until the needle moves around the middle and only touches 0 VU."
+          ],
+          "result": "The speech has a good level, and its peaks have room above it."
+        },
+        {
+          "title": "check the balance of a stereo source",
+          "steps": [
+            "Select the source and play a mono sound or a tone.",
+            "Compare the needle of Channel A with the needle of Channel B.",
+            "Turn GREEN NEEDLE on in SETTINGS when you want the difference in %."
+          ],
+          "result": "Both needles stand at the same place when the two channels are equal."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle does not move.",
+          "cause": "No input is selected, or the source is silent.",
+          "remedy": "Hold the key of INPUT 1 and pick a source that plays."
+        },
+        {
+          "sign": "The needle stands too high, but the sound is not loud.",
+          "cause": "DR adds gain in front of the dial.",
+          "remedy": "Click DR with Ctrl to set it to 0."
+        },
+        {
+          "sign": "The sound clips, but the needle stays low.",
+          "cause": "The needle is too slow for short peaks.",
+          "remedy": "Read the peaks on the M433, or look at PK on the POD-22."
+        }
+      ],
+      "notes": [
+        "Hold the case below the needle to open the circuit board of the meter."
+      ]
+    }
+  ]
+}

@@ -8,6 +8,71 @@
 
 The **VU** meter of the Ward-Beck XTM (after the Ward-Beck **M405** Extended Range VU Meter) shows the average level. It holds the ANSI C16.5 needle ballistics (300 ms to 99 %, a little overshoot) as a biquad model of the movement, both channels, from the rectified, calibrated input.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M405 Extended Range VU Meter
+
+#### What it is for
+
+The M405 shows the average level of the sound, near to how loud a person hears it. Use it to line up with a tone and to keep speech and music at the same level.
+
+#### How it works
+
+There are two dials above the buckets, one for channel A and one for channel B. They read the input that is selected, after the DR knob. The needle takes 300 ms to arrive, so it shows the body of the sound and not its short peaks. 0 VU is −18 dBFS. Read the peaks on the M433 beside it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Channel A dial** | Above the buckets, on the top part of the console. Shows the level of the left channel from −20 to +3 VU. The part from 0 to +3 is red. The lower scale is in %. |
+| 2 | **Channel B dial** | Above the buckets, on the top part of the console. Shows the level of the right channel on the same scale. |
+| 3 | **DR** | On the console, near the dials. Changes the sensitivity of the dials, not the sound. A click with Ctrl sets it to 0. |
+| 4 | **MOVEMENT and BALLISTICS** | In SETTINGS, METERS, VU. Select how the needle moves. It starts with the standard movement of 300 ms. |
+| 5 | **LAMP, DIAL, NEEDLE and COLOUR** | In SETTINGS, METERS, VU. Select how the dial looks. |
+| 6 | **GREEN NEEDLE** | In SETTINGS, METERS, VU. Adds a green needle that shows each channel as a % of the stronger one. |
+
+#### How to line up a feed
+
+1. Ask the sender for a steady tone at the line-up level.
+2. Hold the key of INPUT 1 to open the list of inputs.
+3. Pick the source that you want to see.
+4. Make sure that DR is 0.
+5. Turn the gain of the feed until both needles stand at 0 VU.
+
+**Result:** The tone is at −18 dBFS on both channels.
+
+#### How to set the level of a speaker
+
+1. Select the microphone as the input.
+2. Ask the person to speak in a normal voice.
+3. Turn the gain until the needle moves around the middle and only touches 0 VU.
+
+**Result:** The speech has a good level, and its peaks have room above it.
+
+#### How to check the balance of a stereo source
+
+1. Select the source and play a mono sound or a tone.
+2. Compare the needle of Channel A with the needle of Channel B.
+3. Turn GREEN NEEDLE on in SETTINGS when you want the difference in %.
+
+**Result:** Both needles stand at the same place when the two channels are equal.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle does not move. | No input is selected, or the source is silent. | Hold the key of INPUT 1 and pick a source that plays. |
+| The needle stands too high, but the sound is not loud. | DR adds gain in front of the dial. | Click DR with Ctrl to set it to 0. |
+| The sound clips, but the needle stays low. | The needle is too slow for short peaks. | Read the peaks on the M433, or look at PK on the POD-22. |
+
+#### Good to know
+
+- Hold the case below the needle to open the circuit board of the meter.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
