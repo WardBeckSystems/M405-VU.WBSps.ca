@@ -21,7 +21,7 @@ export const VU_AVERAGE_SCALE = 8.8458296;
 
 /** Gives the movement (naturalFrequency, zeta) of the active VU style. Why: the coefficients and the WASM use it. */
 export function activeVuMovement(engine: XtmAudioEngine): VuMovementConfiguration {
-  return engine.vuCoeffs[engine.vuStyle] || { naturalFrequency: DEFAULT_VU_MOVEMENT.naturalFrequency, zeta: DEFAULT_VU_MOVEMENT.zeta };
+  return engine.vuMovements[engine.vuStyle] || { naturalFrequency: DEFAULT_VU_MOVEMENT.naturalFrequency, zeta: DEFAULT_VU_MOVEMENT.zeta };
 }
 
 /** Calculates the biquad coefficients of the VU movement for the sample rate `sampleRate`, into the engine. Why: the JS needle (vuStep) uses them. */
@@ -73,7 +73,7 @@ export function setVuStyle(engine: XtmAudioEngine, style: 'pimson' | 'pimsom' | 
 export function setVuBallisticPreset(engine: XtmAudioEngine, presetKey: string): void {
   const preset = VU_BALLISTICS_LIBRARY[presetKey] || VU_BALLISTICS_LIBRARY.standard_vu;
   engine.vuBallisticPreset = preset.id;
-  engine.vuCoeffs[engine.vuStyle] = { naturalFrequency: preset.naturalFrequency, zeta: preset.zeta };
+  engine.vuMovements[engine.vuStyle] = { naturalFrequency: preset.naturalFrequency, zeta: preset.zeta };
   engine.calculateCoefficients();
   if (engine.wasmDsp && engine.wasmDsp.ready) {
     engine.wasmDsp.setVuBallistics(preset.naturalFrequency, preset.zeta);
