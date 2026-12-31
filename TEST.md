@@ -35,7 +35,10 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 2. Switch the tone on and off. Make sure that the needle gets to 99 % in 300 ms with a small overshoot.
 3. In the settings, change the meter style (standard, Sifam, Pimson, McCurdy, M405) and the VU ballistics. Make sure
    that the face and the movement change.
-4. Change the theme. Make sure that the default face of each theme shows.
+4. With METER MOVEMENT at THEME OWN, change the theme. Make sure that the default face of each theme shows.
+5. Select a face at METER MOVEMENT (not THEME OWN). Push each footer logo. Make sure that the look changes and the
+   face stays, in every theme (XTM#334). MXL shows its square housing, and your face comes back in the next theme.
+   Select THEME OWN again, and make sure that each theme shows its own face.
 
 Last test by hand: no record.
 

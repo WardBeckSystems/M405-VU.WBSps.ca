@@ -126,7 +126,7 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 ### Face
 
 <details>
-<summary>34 exports</summary>
+<summary>38 exports</summary>
 
 | Export | File | What it is |
 |---|---|---|
@@ -157,10 +157,14 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 | `wbsOrangeVuNeedle(pivotHorizontal, pivotVertical, radius)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange VU needle (R244 G144 B44). |
 | `wbsOrangePpmNeedle(pivotHorizontal, pivotVertical, radius)` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | Gives the orange PPM (Peak Programme Meter) needle (R244 G144 B44). |
 | `const WBS_M405_STYLE` | [web/faces/wbs-m405.ts](web/faces/wbs-m405.ts) | The M405 face style, with its own scale. |
-| `getMeterKey()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the localStorage key of the meter style of the current theme. |
+| `const THEME_OWN` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | The value of the selector while the operator chose no face: the theme picks it. |
+| `chosenMeter()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the face that the operator chose for every theme, or null: the theme picks it. |
+| `chooseMeter(style)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Keeps the face that the operator chose for every theme. |
+| `const meterChoiceValue` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the value that the selector shows: the face that the operator chose (also under the MXL housing), or THEME OWN. |
+| `getMeterKey()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the localStorage key of the meter style that an earlier build kept for the current theme. |
 | `getDefaultMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the default meter style of the current theme. |
-| `getMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the meter style of the current theme: MXL (Media eXchange Layer) its square meters, else the stored choice, else the theme's default. |
-| `applyModeMeter(appContext, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style of the current theme (stored or default) and the selector. |
+| `getMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the meter style to show: MXL (Media eXchange Layer) its square meters, else the face that the operator chose for every theme, else the face of the … |
+| `applyModeMeter(appContext, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style to show (getMeterForMode) and the selector. |
 | `initialiseMeterStyle(appContext, drawerControls)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes and the two selectors. |
 | `renderMcCurdyVuBadge(centreHorizontal, centreVertical, ink, isPpm)` | [web/skins/mccurdy/vu-badge.ts](web/skins/mccurdy/vu-badge.ts) | Gives the SVG (Scalable Vector Graphics) of the two badges; the theme CSS (Cascading Style Sheets) (mc-com-only, mc-ca-only) shows one. |
 | `const MC_VUFACE_GRADIENT` | [web/skins/mccurdy/vu-face-gradient.ts](web/skins/mccurdy/vu-face-gradient.ts) | The SVG (Scalable Vector Graphics) linearGradient 'mc_vuface'. |
@@ -199,10 +203,10 @@ Build it with any TypeScript bundler, in the folder that holds this repo and the
 ## Reuse it
 
 <!-- made:reuse -->
-- **As a face**: the XTM mounts this repo as `VU.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
+- **As a face**: the XTM mounts this repo as `SUB MODULE - VU.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  import { initialiseMeterStyle, applyModeMeter, getMeterForMode } from '../VU.WBSps.ca/web/settings/meter-style';
+  import { initialiseMeterStyle, applyModeMeter, getMeterForMode } from '../SUB MODULE - VU.WBSps.ca/web/settings/meter-style';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->

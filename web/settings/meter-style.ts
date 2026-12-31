@@ -2,8 +2,11 @@
 /**
  * The meter style (the VU (Volume Unit) face) of each theme, and the METER STYLE and VU BALLISTICS selectors.
  *
- * Why: each theme has its default face and remembers its own choice. Used by: the XTM's (Ward-Beck XTM console) src/app.ts (initialiseMeterStyle,
- * applyModeMeter) and src/app/model-bindings.ts (getMeterKey).
+ * Why: each theme has its own face, and the operator can choose one face for every theme. Until the operator chooses a
+ * face (METER MOVEMENT in Settings, or the logo on a dial), the theme picks it. After that the chosen face shows in every
+ * theme, so a footer logo never changes the scale that the operator reads (XTM (Ward-Beck XTM console) #334). THEME OWN in
+ * the selector takes the choice back.
+ * Used by: the XTM's src/app.ts (initialiseMeterStyle, applyModeMeter) and src/app/model-bindings.ts (chooseMeter, meterChoiceValue).
  */
 
 import { type AppContext, saveApplicationConfiguration } from '../../../src/app/app-context';
@@ -14,7 +17,29 @@ const readStorage = (key: string): string | null => { try { return localStorage.
 /** Writes localStorage, and does nothing when storage is blocked. */
 const writeStorage = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
 
-/** Gives the localStorage key of the meter style of the current theme. Why: each theme remembers its own face. */
+/** The localStorage key of the face that the operator chose for every theme. */
+const CHOSEN_KEY = 'xtm.meter.chosen';
+/** The value of the selector while the operator chose no face: the theme picks it. */
+export const THEME_OWN = 'theme';
+/** Gives a stored face by its name of today. Why: three names were written with another spelling. */
+const namedToday = (stored: string): string => ((stored === 'sifam') ? 'fisam' : (stored === 'simpson' || stored === 'pimsom') ? 'pimson' : stored);
+
+/** Gives the face that the operator chose for every theme, or null: the theme picks it. */
+export function chosenMeter(): string | null {
+  const stored = readStorage(CHOSEN_KEY);
+  return stored ? namedToday(stored) : null;
+}
+
+/** Keeps the face that the operator chose for every theme. `null`: the theme picks it again. */
+export function chooseMeter(style: string | null): void {
+  if (style) { writeStorage(CHOSEN_KEY, style); return; }
+  try { localStorage.removeItem(CHOSEN_KEY); } catch { /* storage blocked */ }
+}
+
+/** Gives the value that the selector shows: the face that the operator chose (also under the MXL housing), or THEME OWN. */
+export const meterChoiceValue = (): string => chosenMeter() ?? THEME_OWN;
+
+/** Gives the localStorage key of the meter style that an earlier build kept for the current theme. Why: until the operator chooses, that face still shows. */
 export function getMeterKey(): string {
   if (document.body.classList.contains('theme-mccurdy-dark')) return 'xtm.meter.v2.mccurdyDark';
   if (document.body.classList.contains('theme-mccurdy')) return 'xtm.meter.v2.mccurdyLight';
@@ -35,15 +60,18 @@ export function getDefaultMeterForMode(): string {
   return 'fisam';                                                              // Ward-Beck.com: the Sifam.
 }
 
-/** Gives the meter style of the current theme: MXL (Media eXchange Layer) its square meters, else the stored choice, else the theme's default. */
+/**
+ * Gives the meter style to show: MXL (Media eXchange Layer) its square meters, else the face that the operator chose for
+ * every theme, else the face of the current theme (the one an earlier build kept for it, or its default).
+ */
 export function getMeterForMode(): string {
   // MXL: always its square meters, whatever the user selected before (user, 2026-12-04: "all the MXL meters should be square").
   if (document.body.classList.contains('theme-mxl')) return 'mxl_square';
   const stored = readStorage(getMeterKey());
-  return (stored === 'sifam') ? 'fisam' : (stored === 'simpson' || stored === 'pimsom') ? 'pimson' : (stored || getDefaultMeterForMode());
+  return chosenMeter() ?? (stored ? namedToday(stored) : getDefaultMeterForMode());
 }
 
-/** Sets the meter style of the current theme (stored or default) and the selector. Why: a theme change must show the theme's face. */
+/** Sets the meter style to show (getMeterForMode) and the selector. Why: a theme change shows the theme's face, unless the operator chose one. */
 export function applyModeMeter(appContext: AppContext, selectMeterStyle?: HTMLSelectElement | null): void {
   const { model, audio, view } = appContext;
   const mxl = document.body.classList.contains('theme-mxl');
@@ -55,7 +83,7 @@ export function applyModeMeter(appContext: AppContext, selectMeterStyle?: HTMLSe
     model.notify();
   }
   if (selectMeterStyle) {
-    selectMeterStyle.value = model.meterStyle;
+    selectMeterStyle.value = meterChoiceValue();
     selectMeterStyle.disabled = mxl;
     selectMeterStyle.title = mxl ? 'MXL: the square MXL meters' : '';
   }
@@ -72,11 +100,12 @@ export function initialiseMeterStyle(appContext: AppContext, drawerControls: Dra
   new MutationObserver(onModeChange).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   if (selectMeterStyle) {
-    selectMeterStyle.value = model.meterStyle;
+    selectMeterStyle.value = meterChoiceValue();
     selectMeterStyle.addEventListener('change', (changeEvent: any) => {
-      model.meterStyle = changeEvent.target.value;
-      audio.setVuStyle(changeEvent.target.value);
-      writeStorage(getMeterKey(), model.meterStyle);
+      // THEME OWN takes the choice back; any face is the choice for every theme
+      chooseMeter(changeEvent.target.value === THEME_OWN ? null : changeEvent.target.value);
+      model.meterStyle = getMeterForMode() as any;
+      audio.setVuStyle(model.meterStyle);
       model.saveEEPROM();
       view.isBuilt = false;
       model.notify();
