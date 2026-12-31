@@ -61,7 +61,7 @@ export function applyModeMeter(appContext: AppContext, selectMeterStyle?: HTMLSe
   }
 }
 
-/** Connects the theme changes, the logo push reset and the two selectors. Why: app.ts calls it once at start. */
+/** Connects the theme changes and the two selectors. Why: app.ts calls it once at start. */
 export function initialiseMeterStyle(appContext: AppContext, drawerControls: DrawerControls): void {
   const { model, audio, view } = appContext;
   const { selectMeterStyle } = drawerControls;
@@ -69,17 +69,6 @@ export function initialiseMeterStyle(appContext: AppContext, drawerControls: Dra
   const onModeChange = () => applyModeMeter(appContext, selectMeterStyle);
   onModeChange();
   (window as any).applyModeMeter = onModeChange;
-  // A logo push: the theme as it starts, in full (user, 2026-12-06: "pushing MXL once does not make them square VU …
-  // each logo push shall yield a full reset … starting theme"). It removes the stored meter (MXL: also its housing,
-  // sweep and COS φ range), and draws the meters again.
-  (window as any).resetModeMeter = () => {
-    try {
-      localStorage.removeItem(getMeterKey());
-      if (document.body.classList.contains('theme-mxl')) ['xtm.mxl.meter.v2', 'xtm.mxl.sweep.v1', 'xtm.mxl.cos.v1'].forEach((storageKey) => localStorage.removeItem(storageKey));
-    } catch { /* storage blocked */ }
-    model.meterStyle = '' as any; // Then the theme's meter is drawn again, also when the style is the same.
-    onModeChange();
-  };
   new MutationObserver(onModeChange).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   if (selectMeterStyle) {

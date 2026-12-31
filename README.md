@@ -96,7 +96,7 @@ The VU uses no Tap API. The XTM's audio engine and meter shell import it (see th
 | `getDefaultMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the default meter style of the current theme. |
 | `getMeterForMode()` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Gives the meter style of the current theme: MXL (Media eXchange Layer) its square meters, else the stored choice, else the theme's default. |
 | `applyModeMeter(appContext, selectMeterStyle?)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Sets the meter style of the current theme (stored or default) and the selector. |
-| `initialiseMeterStyle(appContext, drawerControls)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes, the logo push reset and the two selectors. |
+| `initialiseMeterStyle(appContext, drawerControls)` | [web/settings/meter-style.ts](web/settings/meter-style.ts) | Connects the theme changes and the two selectors. |
 | `renderMcCurdyVuBadge(centreHorizontal, centreVertical, ink, isPpm)` | [web/skins/mccurdy/vu-badge.ts](web/skins/mccurdy/vu-badge.ts) | Gives the SVG (Scalable Vector Graphics) of the two badges; the theme CSS (Cascading Style Sheets) (mc-com-only, mc-ca-only) shows one. |
 | `const MC_VUFACE_GRADIENT` | [web/skins/mccurdy/vu-face-gradient.ts](web/skins/mccurdy/vu-face-gradient.ts) | The SVG (Scalable Vector Graphics) linearGradient 'mc_vuface'. |
 
